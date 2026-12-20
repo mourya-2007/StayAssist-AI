@@ -1,0 +1,1059 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>StayAssist · Front desk</title><style>
+*{box-sizing:border-box}body{margin:0;--bg:#f6f5f0;--paper:#fffefa;--ink:#212420;--dim:#656961;--line:#e6e4dc;--green:#267062;--soft:#f5e6d5;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}body.dark{color-scheme:dark;--bg:#111315;--paper:#1b1e20;--ink:#f5f4ed;--dim:#b3b7b9;--line:#343739;--green:#85d3bd;--soft:#4a372b}
+[hidden]{display:none!important}button,input,textarea,select,a{font:inherit;color:inherit}button,a{text-decoration:none;cursor:pointer;transition:.18s}button,.btn{display:inline-flex;align-items:center;gap:9px;justify-content:center;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:10px 15px;font-weight:550;font-size:14px}button:hover,.btn:hover{border-color:#de924e;transform:translateY(-1px)}.primary{background:linear-gradient(#ffc58f,#f89b55);color:#281a10;border-color:#ea9654;box-shadow:0 5px 16px #ff91331c}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-1px;font-weight:700}.brand svg{color:#ffa765;width:34px;height:34px}aside{position:fixed;inset:0 auto 0 0;width:218px;background:#141718;color:white;padding:30px 16px;display:flex;flex-direction:column;gap:28px;overflow:auto}aside .brand{padding-left:10px}nav{display:grid;gap:6px}aside button{background:none;border:0;color:#c6c8c8;justify-content:start;width:100%;padding:13px}aside button:hover,aside .active{background:#302c28;color:#ffc08b}aside svg{width:19px;height:19px}aside small{color:#a7afad;display:block;padding:10px;overflow-wrap:anywhere}aside section{margin-top:auto}main{margin-left:218px;padding:30px clamp(18px,4vw,65px);max-width:1650px}.row,header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.052em;line-height:1.2;margin:28px 0 9px}h2{font-size:19px;letter-spacing:-.6px}small,.sub,label,th{font-size:13px;color:var(--dim)}.sub{margin:3px 0 22px;font-size:14px}article,#login{padding:clamp(17px,2vw,29px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 16px #00000003;min-width:0;overflow-wrap:anywhere}.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:18px}.dual{display:grid;grid-template-columns:1.55fr 1fr;gap:17px;margin-bottom:18px}.num{font-size:clamp(25px,2.2vw,38px);letter-spacing:-1.5px;font-weight:600;margin:9px 0}.lead{background:radial-gradient(ellipse at right top,#594437,#222424 74%);color:white}.lead small{color:#ffcc9e}.tag{color:var(--green);font-size:13px;font-weight:550}.chart{height:210px;display:flex;gap:4%;padding:18px 0 2px}.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;min-width:0}.bar{width:80%;background:linear-gradient(#ffbe80,#ee8846);border-radius:7px 7px 3px 3px;min-height:3px;animation:rise .45s ease;transform-origin:bottom}.day small{font-size:12px}
+@keyframes rise{from{transform:scaleY(.1)}}.line{padding:15px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap}td,th{padding:15px 14px 15px 0;border-bottom:1px solid var(--line)}input,textarea,select{border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:11px;width:100%;min-width:0}textarea{resize:vertical}label{display:grid;gap:5px;margin:16px 0}label input,label textarea{color:var(--ink);font-size:15px}.row input,.row select{width:auto;max-width:100%}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292723;color:white;padding:13px 20px;border-radius:13px;z-index:5;max-width:95vw}#notice:empty{display:none}#gate{display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse at 50% 110%,#865233,#252121 43%,#111315 77%);padding:20px}#login{width:min(420px,100%);padding:34px}#login button{width:100%;margin:8px 0 20px}#login h1{font-size:33px}.request{white-space:pre-wrap;margin:14px 0}.list{display:grid;gap:14px}#content{animation:enter .25s ease-out}@keyframes enter{from{opacity:.2;transform:translateY(6px)}}@media(max-width:980px){.dual{grid-template-columns:1fr}aside{position:static;width:100%;gap:12px;padding:14px}nav{display:flex;overflow:auto}aside button{width:auto;white-space:nowrap;padding:10px}aside section{position:absolute;top:9px;right:9px}aside section small{display:none}main{margin:0;padding:18px}}@media(max-width:540px){.grid{grid-template-columns:1fr}.chart{gap:1%}header .row{gap:5px}.row button,.btn{padding:9px}.brand{font-size:19px}#notice{width:90%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.requestCard{border-left:4px solid #70b7a6}.requestCard h2{margin-top:8px}.requestCard .level{font-size:12px;padding:4px 10px;border-radius:15px;background:var(--soft)}.requestCard[data-level="High"]{border-color:#ee9857}.requestCard[data-level="Emergency"]{border-color:#e25c4b}.requestCard[data-level="Emergency"] .level,#alert button{background:#a83222;color:white}.requestFields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.requestFields label{min-width:0;margin:10px 0 0}.requestCard details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.requestCard summary{cursor:pointer;font-size:14px;font-weight:600}#alert button{width:100%;margin:14px 0}.foodTabs{margin:18px 0}.foodTabs button{margin-right:6px}.menuGrid,.kitchen{grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));margin-top:15px;align-items:start}.sell{display:flex;align-items:center}.sell input{width:auto}.kitchen h2{margin:14px 0 4px}#folio{max-width:800px}#folio h1{font-size:30px}@media print{aside,header,.foodTabs,#alert,#notice,#content>h1,#content>.sub{display:none!important}main{margin:0;padding:0}body,#folio{background:white!important;color:black!important}#folio{border:none}#folio small{color:#444}.line{break-inside:avoid}}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
+.unit{display:grid;align-content:start;gap:6px;border:1px solid #77a79366;background:#78bea21a;padding:14px;border-radius:15px;font-size:14px;overflow-wrap:anywhere}
+.unit strong{font-size:27px}.unit.Occupied{background:#769fee18;border-color:#769fee77}.unit.Cleaning{background:#f2ab521c;border-color:#da8e4077}
+.unit button{padding:6px}.line.row{flex-wrap:wrap;gap:10px}.line.row p{margin:4px 0}
+.roomPicker{display:flex;flex-wrap:wrap;align-items:center;gap:7px;max-width:390px}.roomPicker select{max-width:155px;width:auto}.roomPicker button{padding:9px}.roomPicker small{width:100%;white-space:normal}
+.panel,.stat{padding:clamp(16px,2vw,28px);border-radius:20px;background:var(--paper);border:1px solid var(--line);min-width:0}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:18px}
+.stat:first-child{background:linear-gradient(135deg,#30271f,#202323);color:#fff6eb}
+.stat strong{display:block;font-size:38px;letter-spacing:-2px;line-height:1.3;margin:9px 0}
+.stat span,.stat em{font-style:normal;font-size:13px;opacity:.83}.stat em,.pill,#mode{color:var(--green)}.stat:first-child em{color:#ffc08b}
+#mode{font-size:13px}#mode:before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;background:currentColor;margin:0 7px 2px 0}
+#mode.sample{color:var(--dim)}.section-head,.assistant-top,.voiceRow,.speechPrefs,.inputrow,.deskFlex,.stayTools,.quick,.foodItem,.tools,#serviceNote{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.section-head,.tools,.stayTools,.foodItem{justify-content:space-between}.section-head{margin-bottom:14px}.section-head h1{margin-top:23px}.section-head p{margin-bottom:6px}
+#bookingPanel{margin:0 0 16px}#bookingForm,.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#bookingForm>label{margin:0}#bookingForm>div,.formgrid,#bookingStatus{grid-column:1/-1}#bookingPanel h3,h3{margin:0;font-size:18px;letter-spacing:-.5px}
+#bookingForm .formgrid label{margin:0 0 4px}.tools{margin:0 0 14px}.tools input{max-width:320px}.tools select{max-width:200px}
+.table-wrap{overflow:auto}td{white-space:normal;vertical-align:top;min-width:100px}td:first-child{overflow-wrap:anywhere}.roomPicker{min-width:200px;max-width:325px}.roomPicker small{display:block}
+td button,.quick button,.table-action,.voiceRow button,.speechPrefs button,.deskFlex button,.stayTools button{font-size:13px;padding:7px 10px;margin:2px 4px 2px 0}
+td select{width:auto;font-size:13px;padding:7px}.pill{display:inline-block;padding:4px 9px;border:1px solid var(--line);border-radius:10px;font-size:13px}.cancelled,.checked_out,.closed{opacity:.65}
+#receptionPanel{max-width:980px;margin:auto}.assistant-top{margin-bottom:15px}.assistant-top strong{font-size:19px}.assistant-top .sub{margin:2px 0}.orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#ffe7bd,#f29a55 40%,#694537 80%)}
+#resident,#reviewBooking,#deskReview,#dining{padding:13px 16px;margin:12px 0;background:var(--bg);border-radius:14px;border:1px solid var(--line)}
+#reviewBooking,#deskReview{background:var(--soft)!important}
+.deskFlex select,.speechPrefs select{flex:1 1 120px;width:auto;padding:7px;font-size:13px}.speechPrefs{margin-top:8px}.speechPrefs label,.panel label:has(input[type=checkbox]){display:flex;align-items:center;margin:6px 0}
+input[type=checkbox]{width:auto}button:disabled{opacity:.55;cursor:default}.chat{max-height:46vh;min-height:165px;overflow:auto;padding:10px 0;scrollbar-width:thin}.bubble{width:fit-content;max-width:85%;margin:8px 0;background:var(--bg);border-radius:15px 15px 15px 3px;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.user{margin-left:auto;background:#263531;color:white;border-radius:15px 15px 3px 15px}.urgent{border:2px solid #e45c42}.replySource,.status,#voiceInfo,#voiceStatus{display:block;color:var(--dim);font-size:12px;margin-top:5px}
+#fresh{color:var(--green)}.inputrow input{flex:1;min-width:90px}.inputrow svg{width:19px}.mic{padding:11px}.quick{gap:3px}.voiceRow #call[aria-pressed=true]{background:var(--soft)}
+#foodList{max-height:260px;overflow:auto}.foodItem{padding:11px 0;border-bottom:1px solid var(--line)}.foodItem b,.foodItem small{display:block}.foodItem button{padding:5px 12px}
+#foodLines,#deskLines,#tickets p,.exchange p{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}#tickets,#logs{display:grid;gap:14px}.exchange{display:grid;gap:12px}.exchange div{border-left:3px solid #eea466;padding-left:15px}.exchange div+div{border-color:var(--green)}.exchange small{font-weight:650}.exchange p{margin-top:4px}.dateHead{margin-top:8px;color:var(--dim);font-size:14px}
+#notice{pointer-events:none}.empty{padding:32px 0;text-align:center;color:var(--dim)}#pending:not(:empty){border-radius:9px;padding:1px 7px;color:#ffc08b;background:#383431}
+@media(max-width:710px){#stats{gap:6px}.stat{padding:11px}.stat span{font-size:12px}.stat strong{font-size:27px}.stat em{display:none}#bookingForm{grid-template-columns:1fr}.section-head h1{font-size:28px}header .row{flex-wrap:wrap}.tools input,.tools select{max-width:none}.panel{padding:13px}table,tbody,td{display:block;min-width:0}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:14px 0;gap:5px}td{padding:0;border:0}td:first-child,td:last-child{grid-column:1/-1}td:first-child{font-weight:650}td:nth-child(3):before{content:"From "}td:nth-child(4):before{content:"Until "}.roomPicker{min-width:0}.roomPicker select{max-width:130px}}
+/* Front desk palette is independent from Admin. */
+body{--bg:#f0f5f6;--paper:#fff;--ink:#132e38;--dim:#526b74;--line:#d9e5e8;--green:#006e65;--soft:#dff5ef;--action:#006e65;--tint:#edf9f7;--shadow:0 7px 26px #0c394508;background:var(--bg)}
+body.dark{--bg:#0b1820;--paper:#122630;--ink:#eef7f6;--dim:#a7bfc8;--line:#29404b;--green:#78e1cd;--soft:#1a423f;--tint:#18353b;--shadow:none}
+aside{background:linear-gradient(160deg,#102f3d,#0c212e 80%)}aside .brand svg{color:#71dcc9}
+aside button:hover,aside .active{background:#1d4651;color:#a2f8e7}aside .active{box-shadow:inset 3px 0 #6fe5d1}
+aside section a.btn{background:#153642!important;border-color:#315561!important}
+.primary,.bubble.user{background:var(--action);border-color:transparent;color:white;box-shadow:none}
+.dark .primary,.dark .bubble.user{background:#116d67}
+button:hover,.btn:hover{border-color:var(--green)}.primary:hover{background:#055954;color:white}
+:focus-visible{outline:3px solid #29bfa7;outline-offset:3px}
+.stat:first-child{background:linear-gradient(125deg,#113447,#15665f)}.stat:first-child em{color:#8af3db}
+.stat,.panel,.surface{box-shadow:var(--shadow)}.surface{background:var(--paper);border:1px solid var(--line);border-radius:19px;min-width:0}
+#receptionPanel{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,365px);align-items:start;gap:20px}
+.conversation{overflow:hidden;display:flex;flex-direction:column}
+.chatHead{color:#f6fffd;display:flex;gap:12px;align-items:center;padding:21px;flex-wrap:wrap;background:radial-gradient(ellipse at 80% 120%,#146a6d,transparent 62%),linear-gradient(115deg,#122e41,#124252)}
+.chatHead h2{font-size:21px;line-height:1.2}.chatHead small{color:#bddfdf;display:block;margin-top:4px;font-size:12px}
+#fresh{margin-left:auto;border-radius:20px;padding:7px 13px;background:#ffffff12;color:#f6ffff;border-color:#ffffff50;font-size:13px}
+#fresh:hover{background:#ffffff26}
+.sound{display:inline-flex;align-items:center;justify-content:center;gap:3px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff2e;width:46px;height:46px}
+.sound i{width:3px;border-radius:4px;background:#90f9e4;height:10px}.sound i:nth-child(even){height:19px;animation-delay:-.42s}.sound i:nth-child(3){height:28px;animation-delay:-.25s}
+#voiceBar:is([data-phase=listening],[data-phase=speaking]) i{animation-name:pulseVoice;animation-duration:.68s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes pulseVoice{from{transform:scaleY(.33)}to{transform:scaleY(1.14)}}
+.voiceStrip{padding:12px 18px;background:var(--tint);border-bottom:1px solid var(--line)}
+.voiceRow{gap:8px}.voiceRow button,.voiceRow select{font-size:13px;width:auto;padding:8px 10px;margin:0}
+#voiceStatus{margin:5px 0 0;font-size:12px;overflow-wrap:anywhere}#voiceBar[data-phase=listening] #voiceStatus{color:var(--green);font-weight:650}
+#call{background:var(--ink);color:var(--paper);margin-left:auto}#call[aria-pressed=true]{background:#a72e44;color:white}
+.chat{padding:20px;min-height:260px;height:clamp(265px,39vh,490px);max-height:none;background:var(--paper);overscroll-behavior:contain}
+.bubble{position:relative;margin:22px 0 32px;padding:13px 16px;line-height:1.55;max-width:88%;font-size:15px}
+.bubble:last-child{margin-bottom:4px}.bubble::before{content:attr(data-author);position:absolute;top:-21px;left:2px;white-space:nowrap;color:var(--dim);font-size:12px;font-weight:600}
+.bubble.user::before{left:auto;right:2px}.replySource{font-size:11px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.compose{padding:16px 18px;border-top:1px solid var(--line)}.inputrow{flex-wrap:nowrap;gap:6px}.inputrow input{background:var(--bg);padding:13px}
+.composeFoot{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:10px}.composeFoot label{display:flex;align-items:center;margin:0;gap:6px;cursor:pointer}.composeFoot input{accent-color:var(--action)}
+#chatStatus{margin:0;overflow-wrap:anywhere}#replay{padding:5px 9px;font-size:12px}
+#deskReview,#reviewBooking,#preferences,#serviceNote,#nextStep:not(:empty){margin:6px 18px 12px;padding:12px;background:var(--soft);border-radius:12px;overflow-wrap:anywhere}
+#nextStep:empty{display:none}#nextStep{font-weight:600;font-size:13px}
+#rememberBox{display:flex;align-items:center}
+.sideTools{display:grid;gap:14px;min-width:0}.sideTools .surface,#resident,#dining{background:var(--paper);margin:0;padding:17px;border-radius:17px}
+.sideTools h3,.sideTools summary,.stayTools b{font-size:16px;letter-spacing:-.3px;font-weight:650}
+.sideTools summary{cursor:pointer}.sideTools details[open] summary{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sideTools small{display:block;line-height:1.5;font-size:12px;margin:7px 0 0}
+#deskSelect{flex-basis:100%;width:100%}#deskLink{width:100%}.stayTools{margin-bottom:8px}
+#voiceOptions label{margin:10px 0}.speechPrefs{gap:5px}
+.promptTabs{display:flex;margin:13px 0 12px;background:var(--bg);padding:4px;gap:2px;border-radius:11px}
+.promptTabs button{flex:1;padding:7px 4px;font-size:12px;border:0;background:none;color:var(--dim);box-shadow:none}
+.promptTabs [aria-pressed=true]{background:var(--paper);color:var(--green);box-shadow:0 2px 5px #102d3914}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quick button{margin:0;justify-content:space-between;text-align:left;padding:10px;min-height:42px;font-size:13px}
+.quick button:after{content:'↗';color:var(--green)}.quick button:hover{background:var(--tint)}
+#foodCount{color:var(--green);font-size:12px;margin-left:5px}#foodList{max-height:240px}
+.sideTools .safety{padding:0 6px;margin:0;color:var(--dim)}#deskHint{overflow-wrap:anywhere}
+@media(min-width:981px) and (max-width:1170px){main{padding:22px}#receptionPanel{gap:14px}.chatHead{padding:15px}}
+@media(max-width:980px){#receptionPanel{grid-template-columns:1fr}.sideTools{grid-template-columns:repeat(2,minmax(0,1fr))}.sideTools .safety{grid-column:1/-1}}
+@media(max-width:650px){.sideTools{grid-template-columns:1fr}.chatHead{gap:9px;padding:14px}.chatHead h2{font-size:18px}.chatHead small{max-width:148px}.sound{width:34px;height:38px}.chat{padding:13px;height:36vh;min-height:220px}.compose,.voiceStrip{padding:11px}.inputrow input{font-size:16px}.inputrow button{padding:10px}.bubble{max-width:94%}.section-head h1{font-size:26px}#fresh{font-size:12px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.sound i{animation:none!important}}
+#chat .bubble.offer{width:100%;max-width:100%;padding:16px;background:var(--paper);border:1px solid var(--line);white-space:normal}
+.offer strong{display:block;white-space:pre-line;line-height:1.45;color:var(--green)}
+.offer .roomLine{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;margin:7px 0;padding:9px 12px;border-radius:10px;background:var(--bg)}
+.roomLine span{font-weight:650}.roomLine small{color:var(--dim);grid-column:1}.roomLine b{grid-column:2;grid-row:1/3;font-variant-numeric:tabular-nums}
+.offer p{font-size:13px;color:var(--dim);margin:6px 0}
+.offer .question{font-size:14px;color:var(--ink);font-weight:550}
+.offer button{color:var(--green);margin-top:5px}
+.duplex{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:10px 0 4px}
+.duplex label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin:0;color:var(--ink)}
+.duplex input{accent-color:var(--action);margin:0}
+.duplex small{font-size:12px;color:var(--dim)}
+.duplex small.live{color:var(--green);font-weight:600}
+.duplex small.live:before{content:'';display:inline-block;background:currentColor;border-radius:50%;height:7px;width:7px;margin-right:6px}
+#trip{background:var(--tint);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px;padding:11px 18px}
+#tripHeading{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:650}
+#tripDetails{font-size:14px;font-weight:550;overflow-wrap:anywhere}
+#clearTrip{font-size:12px;padding:6px 12px}
+</style></head><body>
+<aside><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 19h20M4 16a8 8 0 0 1 16 0H4M12 8V5M10 5h4M6 22h12"/></svg>StayAssist</a><nav><button class="active" data-view="dashboard"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Overview</button><button data-view="reception"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V6q0-2 2-2h14q2 0 2 2v10q0 2-2 2H8l-5 4zM7 9h10M7 13h6"/></svg> Receptionist</button><button data-view="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM8 9h8M8 14h6"/></svg>Requests <span id="pending"></span></button><button data-view="history"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h12"/></svg> History</button></nav><section><small>Front desk</small><a class="btn" style="background:#302c28;color:white;border-color:#504b45" href="/">← Home</a></section></aside>
+<main><header><div><b id="hotelName">The Palm Hotel</b><br><span id="mode">Connecting…</span></div><div class="row"><button id="theme">Dark mode</button><button id="reload">Refresh</button><a target="_blank" rel="noopener" class="btn primary" id="deskLogin" href="/admin">Hotel admin ↗</a></div></header>
+<div class="section-head"><div><h1 id="pageTitle">Reception overview</h1><p class="sub" id="pageSubtitle"></p></div><button id="newBooking" class="primary">+ New booking</button></div><div class="stats" id="stats"><div class="stat"><span>Room reservations</span><strong id="roomCount">0</strong><em>Confirmed stays</em></div><div class="stat"><span>Appointments</span><strong id="serviceCount">0</strong><em>Confirmed services</em></div><div class="stat"><span>Recent replies</span><strong id="chatCount">0</strong><em id="chatCountLabel">Latest 50 exchanges</em></div></div>
+<section class="panel" id="bookingPanel" hidden><div class="tools"><h3>New booking</h3><button id="closeForm">Close</button></div><form id="bookingForm"><label for="name">Guest name<input id="name" required maxlength="120" placeholder="Guest name"></label><label for="kind">Booking type<select id="kind"><option value="room">Room reservation</option><option value="service">Service appointment</option></select></label><label for="item">Room or service<select id="item"></select></label><div class="formgrid"><div><label for="start">Arrival / start</label><input id="start" type="date" required></div><div><label for="end">Departure / end</label><input id="end" type="date" required></div></div><button class="btn primary" id="bookButton">Check availability & book</button><p class="status" id="bookingStatus" role="status"></p></form></section><section class="panel" id="reservationsPanel" style="margin-top:14px"><div class="tools"><h3>Reservations &amp; appointments</h3><select id="filterKind" aria-label="Show bookings"><option value="">All bookings</option><option value="room">Rooms</option><option value="service">Appointments</option></select></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room / service</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="receptionPanel" hidden>
+<div class="conversation surface">
+<div id="voiceBar" data-phase="idle">
+ <div class="chatHead">
+  <span class="sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <div><h2>AI concierge</h2><small id="assistantMode">Front desk</small></div>
+  <button id="fresh">+ New guest</button>
+ </div>
+ <div class="voiceStrip">
+  <div class="voiceRow">
+   <select id="speechLang" aria-label="Speech language"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी · Hindi</option></select>
+   <button type="button" id="call" aria-pressed="false">Start voice</button>
+   <button type="button" id="quiet" hidden>Stop audio</button>
+   <button id="interrupt" type="button" hidden>Interrupt &amp; speak</button>
+   <button type="button" id="installPack" hidden>Install language pack</button>
+  </div>
+  <div class="duplex"><label><input type="checkbox" id="handsFree"> Speak over replies</label><small id="duplexState">Use headphones to reduce echo</small></div>
+  <div id="voiceStatus" role="status">Voice off</div>
+ </div>
+</div>
+<div id="trip" hidden><div><small id="tripHeading">Current enquiry</small><div id="tripDetails"></div></div><button id="clearTrip" type="button">Clear</button></div>
+<div class="chat" id="chat" role="log" aria-label="Guest conversation" aria-live="polite"></div>
+<div id="nextStep"></div><div id="preferences" hidden></div><div id="serviceNote" hidden></div>
+<div id="deskReview" hidden aria-live="polite"><b>Review before sending</b><div id="deskLines"></div><div class="deskFlex"><button type="button" class="btn primary" data-resident="Confirm all">Confirm all</button><button type="button" class="table-action" data-resident="Discard">Discard</button></div><small>Valid for five minutes. A new question clears this draft.</small></div><div id="reviewBooking" hidden style="background:#fff1de;border-radius:12px;padding:12px"><strong id="reviewText"></strong><label id="rememberBox" hidden><input type="checkbox" id="remember" style="width:auto"> Save room requests to this name’s shared profile</label><div class="line"><button type="button" class="btn primary" id="approve">Confirm booking</button> <button type="button" class="table-action" id="discard">Discard</button></div></div>
+<div class="compose">
+ <form class="inputrow" id="chatForm"><input id="message" placeholder="Ask the receptionist…" aria-label="Message" required maxlength="2000"><button class="mic" id="mic" type="button" aria-label="Dictate a message" title="Dictate, then review"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 1 1 6 0v7a3 3 0 1 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg></button><button class="btn primary" id="send">Send</button></form>
+ <div class="composeFoot">
+  <label><input type="checkbox" id="speak" checked> Speak replies</label>
+  <button type="button" id="replay" disabled>Replay reply</button>
+  <p class="status" id="chatStatus" role="status">Ready</p>
+ </div>
+</div>
+</div>
+<div class="sideTools">
+ <div class="surface" id="resident" hidden>
+ <div id="deskSetup">
+  <div class="stayTools"><b>In-house guest</b><button type="button" id="deskRefresh">Refresh</button></div>
+  <div class="deskFlex"><select id="deskSelect" aria-label="Checked-in guest"></select><button type="button" id="deskLink" class="btn primary">Verify guest</button></div>
+  <small id="deskHint">Staff only · Check the guest’s identity before linking a stay.</small>
+ </div>
+ <div id="deskLive" hidden>
+  <div class="stayTools"><b id="deskLabel"></b><button type="button" id="deskEnd">End session</button></div>
+  <div class="deskFlex"><button type="button" class="table-action" data-resident="Request status">All requests</button><button type="button" class="table-action" data-resident="Where is my coffee?">Coffee status</button><button type="button" class="table-action" data-resident="Has the technician been assigned?">Maintenance</button><button type="button" class="table-action" data-resident="My preferences">Preferences</button></div>
+ </div>
+</div>
+
+ <section class="surface">
+  <h3>Quick actions</h3>
+  <div class="promptTabs" role="group" aria-label="Quick action category">
+   <button aria-pressed="true" data-tab="essentials">Hotel</button>
+   <button aria-pressed="false" data-tab="changes">Booking</button>
+   <button aria-pressed="false" data-tab="requests">Services</button>
+  </div>
+  <div class="quick"><button data-group="essentials" data-prompt="Book a Deluxe room tomorrow for 2 nights">Book a room</button><button data-group="essentials" data-prompt="What are the room rates?">Room rates</button><button data-group="essentials" data-prompt="When is check-in?">Check-in</button><button data-group="essentials" data-prompt="What facilities do you have?">Facilities</button><button data-group="changes" hidden data-prompt="Change my name">Change name</button><button data-group="changes" hidden data-prompt="Change my booking">Change stay</button><button data-group="changes" hidden data-prompt="Cancel my booking">Cancel booking</button><button data-group="requests" hidden data-prompt="I need extra towels">Towels</button><button data-group="requests" hidden data-prompt="My AC is not working">AC issue</button><button data-group="requests" hidden data-prompt="What is the status of my request?">Track request</button><button data-group="requests" hidden data-prompt="Please ask staff to review this conversation">Ask staff</button></div>
+  <small>Choose a shortcut to send a message.</small>
+ </section>
+ <details class="surface" id="dining" hidden><summary>Room dining <span id="foodCount"></span></summary>
+<div id="foodList"></div>
+<form id="foodForm"><div id="foodLines"></div><b>Total <span id="foodTotal"></span></b>
+<div class="stayTools"><b id="hotelDay"></b><button type="button" id="reloadStays">Refresh stays</button></div>
+<div id="noStay"><b>No eligible stay today</b><p id="stayReason"></p>
+<details id="quickStay"><summary>Create a one-night stay for today</summary>
+<label>Guest name<input id="quickGuest" placeholder="Demo Guest" maxlength="120" autocomplete="off"></label>
+<label>Room category<select id="quickCategory"></select></label>
+<small id="quickDates"></small><button type="button" id="makeStay">Review stay</button></details></div>
+<details id="otherStays"><summary>Why isn’t my reservation listed?</summary><div id="stayDates"></div></details>
+<div role="status" id="stayInfo"></div>
+<label>Reservation<select id="foodStay" required></select></label>
+<label>Delivery room<input id="foodRoom" required autocomplete="off" pattern="[a-zA-Z]?[0-9]{1,5}[a-zA-Z]?" placeholder="204" maxlength="7"></label>
+<label>Kitchen notes<input id="foodNote" maxlength="300" placeholder="e.g. No onions"></label>
+<p id="foodMsg" role="status"></p><button id="placeFood" class="btn primary">Review order</button> <button type="button" class="table-action" id="emptyFood">Clear cart</button>
+</form></details>
+
+ <details class="surface" id="voiceOptions"><summary>Voice settings</summary>
+  <label>Reply voice<select id="replyVoice" aria-label="Local reply voice"></select></label>
+  <label>Speaking speed<select id="speed" aria-label="Speaking speed"><option value=".85">Slow</option><option value=".97" selected>Natural</option><option value="1.15">Fast</option></select></label>
+  <div class="speechPrefs"><button type="button" id="tryVoice">Test voice</button><button type="button" id="refreshVoice">Refresh voices</button></div>
+  <small id="voiceInfo" role="status"></small>
+  <small>Start voice sends each turn automatically. Use the microphone beside Send to review your words first.</small>
+ </details>
+ <small class="safety">For emergencies, call local services directly (112 in India). This desk cannot place calls.</small>
+</div>
+</section>
+<section id="historyPanel" hidden><div class="tools"><input type="search" id="findChat" aria-label="Search conversations" placeholder="Search questions and replies…"></div><div id="logs"></div></section>
+<section id="requestsPanel" hidden><div id="staffBox" hidden><div id="tickets"></div></div><p id="sampleRequests">Sign in to Hotel admin to manage the staff queue.</p></section>
+</main><div id="notice" role="status"></div><script src="/rooms.js"></script><script>const $=id=>document.getElementById(id);
+const demoHotel={name:'The Palm Hotel',checkin:'Check-in is at 2 PM and checkout is at 11 AM.',facilities:'Complimentary Wi-Fi, parking, swimming pool and breakfast are included.',rooms:{Standard:{count:5,price:2500},Deluxe:{count:3,price:4000},Suite:{count:2,price:6500}},services:['Spa','Airport transfer','Restaurant table']};
+window.addEventListener('storage',e=>{if(e.key==='sa-logout')location.reload()});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+let state={hotel:demoHotel,bookings:[],chats:[]}, connected=false, view='dashboard', history=[], recorder, stream, chunks=[];
+function loadDemo(){try{const d=JSON.parse(localStorage.getItem('stayassist-demo-v2')||'null');if(d&&Array.isArray(d.bookings)&&Array.isArray(d.chats))state={hotel:demoHotel,bookings:d.bookings,chats:d.chats}}catch{}}
+function persist(){try{localStorage.setItem('stayassist-demo-v2',JSON.stringify({bookings:state.bookings,chats:state.chats}));signalDesk()}catch{}}
+async function api(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(r.status===401){location.replace('/admin');throw Error('Session ended')}if(!r.ok){let j=await r.json().catch(()=>({}));throw Error(j.error||'Request failed')}if(data!==undefined)signalDesk();return r.json()}
+function bubble(text,isUser=false,source='',view={}){
+ const el=document.createElement('div');
+ el.className='bubble'+(isUser?' user':'');el.dataset.author=isUser?'Guest':'StayAssist';
+ const add=(parent,type,value,cls='')=>{const child=document.createElement(type);child.textContent=value;child.className=cls;parent.append(child);return child};
+ if(view.link){
+   const a=add(el,'a',text+' ↗','btn primary');a.href=view.link;a.target='_blank';a.rel='noopener noreferrer';
+ }else if(view.rows){
+   el.classList.add('offer');add(el,'strong',view.title);
+   for(const [room,detail,price] of view.rows){
+      const row=add(el,'div','','roomLine');add(row,'span',room);add(row,'small',detail);add(row,'b',price);
+   }
+   add(el,'p',view.policy);add(el,'p',view.amenities);add(el,'p',view.question,'question');
+   const hi=$('speechLang').value==='hi-IN';
+   const btn=add(el,'button',hi?'बुकिंग लिंक भेजें':'Send booking link');
+   btn.type='button';btn.onclick=()=>{
+     if($('send').disabled||$('message').value.trim())return $('message').focus();
+     $('message').value=hi?'बुकिंग लिंक भेजें':'Send the booking link';send()
+   };
+ }else el.textContent=text;
+ if(source&&!view.link)add(el,'small',source,'replySource');
+ $('chat').append(el);$('chat').scrollTop=$('chat').scrollHeight;
+}
+function sampleReply(msg){
+ const hi=$('speechLang').value==='hi-IN',h=state.hotel,m=msg.toLowerCase().trim().replace(/[.!?।]+$/,'');
+ const offered=draft.offered;draft={};
+ if(offered&&/^(no\b|not now|later|नहीं|अभी नहीं)/.test(m))return {reply:hi?'ठीक है। बुकिंग शुरू नहीं की गई।':'Of course. No booking started.'};
+ if(!/\b(no|not|never|later)\b|नहीं/.test(m)&&(/booking link|बुकिंग लिंक/.test(m)||(offered&&/^(yes|sure|ok|proceed|continue|go ahead|book it|i want to proceed|send the link|हाँ|हां|आगे बढ़ें)/.test(m)))){
+   return {reply:hi?'डेमो बुकिंग लिंक खोलें':'Open demo booking link',view:{link:'/hotel-demo'}};
+ }
+ if(/room|rates?|prices?|book|reserv|available|कमरा|कमरे|किराया|बुक/.test(m)){
+   draft={offered:1};
+   const view={title:hi?'प्रति रात किराया':'Sample nightly rates',
+    rows:Object.entries(h.rooms).map(([k,v])=>[k,hi?v.capacity+' मेहमान तक':'Up to '+v.capacity+' guests',cash(v.price)]),
+    policy:hi?'चेक इन दोपहर 2 बजे और चेक आउट सुबह 11 बजे।':h.checkin,
+    amenities:hi?'वाई फाई, पार्किंग, स्विमिंग पूल और नाश्ता शामिल हैं।':h.facilities,
+    question:hi?'क्या आप बुकिंग लिंक चाहेंगे?':'Would you like the booking link?'};
+   return {reply:[view.title,...view.rows.map(row=>row.join(' · ')),view.policy,view.amenities,view.question].join('\n'),view}
+ }
+ return {reply:faq(msg)}
+}
+function updateOptions(){const isRoom=$('kind').value==='room';$('item').replaceChildren();for(const x of isRoom?Object.keys(state.hotel.rooms):state.hotel.services){const o=document.createElement('option');o.value=x;o.textContent=isRoom?x+' · ₹'+state.hotel.rooms[x].price.toLocaleString('en-IN')+'/night':x;$('item').append(o)}$('start').type=$('end').type=isRoom?'date':'datetime-local'}
+function renderQueue(){
+ const tickets=state.requests||[];
+ $('staffBox').hidden=!connected;$('sampleRequests').hidden=connected;
+ $('pending').textContent=tickets.filter(t=>!t.done).length||'';
+ $('tickets').textContent=tickets.length?'':'No requests yet.';
+ for(const t of tickets){
+  const card=document.createElement('article'), header=document.createElement('strong'), body=document.createElement('p');
+  header.textContent='#'+t.id+' · '+(t.room?'Room '+t.room+' · ':'')+t.department+' · '+t.priority+' · '+t.stage+' · '+t.created+' UTC';
+  body.textContent=[t.body,t.eta?'ETA · '+t.eta:'',t.update_text].filter(Boolean).join('\n');
+  card.append(header,body);
+  if(t.done)card.className='closed';
+  else{
+   const done=document.createElement('button');
+   done.className='btn small';done.textContent='Mark resolved';
+   done.onclick=async()=>{try{await api('/api/resolve/'+t.id,{});await refresh();serviceNote()}catch(e){alert(e.message)}};
+   card.append(done);
+  }
+  $('tickets').append(card);
+ }
+}
+function render(){renderDesk();renderQueue();if(connected)drawCart();let active=state.bookings.filter(b=>b.status==='confirmed');$('roomCount').textContent=active.filter(b=>b.kind==='room').length;$('serviceCount').textContent=active.filter(b=>b.kind==='service').length;$('chatCount').textContent=state.chats.length;const rows=state.bookings.filter(b=>!$('filterKind').value||b.kind===$('filterKind').value);$('rows').replaceChildren();if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No bookings yet. Create a reservation to get started.';tr.append(td);$('rows').append(tr)}for(const b of rows){const tr=document.createElement('tr');for(const value of ['#'+b.id+' · '+b.name,b.item+(b.kind==='room'&&b.guests?' · '+b.guests+' guest(s)':''),b.start.replace('T',' '),b.end.replace('T',' ')]){let td=document.createElement('td');td.textContent=value;tr.append(td)}let td=document.createElement('td'),tag=document.createElement('span');tag.className='pill '+b.status;tag.textContent=b.unit?(b.departed?'Checked out':'In house')+' · '+b.unit:b.planned?'Assigned · '+b.planned:b.status;td.append(tag);tr.append(td);td=document.createElement('td');if(b.status==='confirmed'&&!b.unit){if(b.kind==='room'&&b.end>state.today)td.innerHTML=roomPicker(state,b);
+ if(connected&&b.kind==='room'&&b.end>state.today){
+ let edit=document.createElement('button');edit.className='table-action';edit.textContent='Edit';
+ edit.onclick=()=>{if($('send').disabled)return;show('reception');$('message').value='Edit booking #'+b.id;send();$('message').focus()};
+ td.append(edit);
+}let btn=document.createElement('button');btn.className='table-action';btn.textContent='Cancel';btn.onclick=async()=>{if(!confirm('Cancel this booking?'))return;try{if(connected){await api('/api/cancel/'+b.id,{revision:b.revision});await refresh()}else{b.status='cancelled';b.planned='';persist();render()}}catch(e){alert(e.message)}};td.append(btn)}tr.append(td);$('rows').append(tr)}displayHistory()}
+function notice(text){
+ $('notice').textContent=text;
+ clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('notice').textContent='',4500)
+}
+function displayHistory(){
+ const q=$('findChat').value.toLowerCase().trim();
+ const logs=$('logs');logs.replaceChildren();
+ const matches=state.chats.filter(c=>(c.guest+' '+c.reply).toLowerCase().includes(q));
+ if(!matches.length){logs.textContent=q?'No matching conversations.':'No conversations yet. Try asking the receptionist a question.';return}
+ let last='';
+ for(const c of matches){
+  const time=c.created?new Date(c.created.includes('T')?c.created:c.created.replace(' ','T')+'Z'):null;
+  const day=time?time.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric',year:'numeric'}):'Earlier';
+  if(day!==last){const h=document.createElement('h3');h.className='dateHead';h.textContent=day;logs.append(h);last=day}
+  const card=document.createElement('article');card.className='exchange';
+  for(const [title,text] of [['Guest'+(time?' · '+time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''),c.guest],['StayAssist',c.reply]]){
+   const group=document.createElement('div'),name=document.createElement('small'),p=document.createElement('p');
+   name.textContent=title;p.textContent=text;group.append(name,p);card.append(group)
+  }
+  logs.append(card)
+ }
+}
+$('findChat').oninput=displayHistory;
+$('filterKind').onchange=render;
+function show(v){
+ if(!['dashboard','reception','history','requests'].includes(v))v='dashboard';
+ if(v!==view)voiceDesk.end();
+ view=v;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ $('pageTitle').textContent={dashboard:'Reception overview',reception:'AI receptionist',requests:'Staff requests',history:'Conversation history'}[v];
+ $('pageSubtitle').textContent={dashboard:'Manage reservations, room assignments and appointments.',reception:'Help guests with bookings and in-house requests.',requests:'Track maintenance, housekeeping and other service requests.',history:'Latest 50 exchanges, newest first. Times are shown in your local time zone.'}[v];
+ for(const id of ['stats','newBooking','reservationsPanel'])$(id).hidden=v!=='dashboard';
+ if(state.integration?.source==='Hotel API')$('newBooking').hidden=true;
+ $('bookingPanel').hidden=true;
+ $('receptionPanel').hidden=v!=='reception';$('historyPanel').hidden=v!=='history';$('requestsPanel').hidden=v!=='requests';
+ render();if(v==='reception')$('chat').scrollTop=$('chat').scrollHeight
+}
+function startBooking(kind='room'){
+ if(state.integration?.source==='Hotel API')return show('reception');
+ show('dashboard');$('bookingPanel').hidden=false;$('kind').value=kind;updateOptions();
+ $('bookingStatus').textContent='';$('name').focus()
+}
+$('closeForm').onclick=()=>$('bookingPanel').hidden=true;
+$('newBooking').onclick=()=>startBooking($('filterKind').value==='service'?'service':'room');
+$('kind').onchange=updateOptions;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.view);window.scrollTo(0,0)});
+function setTheme(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode'}
+setTheme(localStorage.getItem('sa-reception-theme')==='dark');
+$('theme').onclick=()=>{setTheme(!document.body.classList.contains('dark'));localStorage.setItem('sa-reception-theme',document.body.classList.contains('dark')?'dark':'light')};
+addEventListener('storage',e=>{if(e.key==='sa-reception-theme')setTheme(e.newValue==='dark')});
+function sampleSetup(){
+ state.today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ state.units=Object.entries(state.hotel.rooms).flatMap(([item,v],i)=>Array.from({length:v.count},(_,j)=>({item,number:String((i+1)*100+j+1)})));
+ $('mode').textContent='Sample only · browser data stays separate from Admin';$('mode').className='sample';
+ $('assistantMode').textContent='Sample conversation';
+ $('chatCountLabel').textContent='Sample exchanges';
+ $('deskLogin').textContent='Sign in to Admin';
+}
+async function sampleAction(op,d){
+ const b=state.bookings.find(x=>x.id===d.id);
+ if(d.unit&&!availableUnits(state,b).some(u=>u.number===d.unit))throw Error('Choose another room.');
+ if(op==='arrive'){b.unit=d.unit;b.planned=''}else b.planned=d.unit;
+ persist()
+}
+$('rows').onclick=e=>{
+ const btn=e.target.closest('[data-unit-op]');
+ if(btn)operateRoom(btn,state,connected?(op,d)=>api('/api/stays/'+op,d):sampleAction,refresh,notice)
+};
+let refreshId=0,initialized=false;
+async function refresh(force=true){
+ if(!connected){
+  if((await api('/api/session')).user){location.reload();return}
+  const previous=JSON.stringify(state);
+  loadDemo();sampleSetup();
+  if(force||previous!==JSON.stringify(state))render();
+  return
+ }
+ const id=++refreshId;
+ const next=await api('/api/state');
+ if(id!==refreshId)return;
+ $('mode').textContent=state.integration.source+' · synced '+new Date().toLocaleTimeString();
+ if(!force&&JSON.stringify(next)===JSON.stringify(state))return;
+ const picks=Array.from(document.querySelectorAll('[data-stay] select'),s=>[s.closest('[data-stay]').dataset.stay,s.value]);
+ const prev=state;state=next;$('hotelName').textContent=state.hotel.name;
+ if(JSON.stringify(prev.hotel)!==JSON.stringify(next.hotel)){
+  const old=$('item').value;updateOptions();
+  if(Array.from($('item').options).some(o=>o.value===old))$('item').value=old
+ }
+ render();
+ for(const [id,value] of picks){
+  const select=document.querySelector('[data-stay="'+id+'"] select');
+  const revision=x=>x.bookings.find(b=>b.id===Number(id))?.revision;
+  if(select&&value&&revision(prev)===revision(next)&&Array.from(select.options).some(o=>o.value===value))select.value=value;
+ }
+}
+$('reload').onclick=()=>refresh().then(()=>notice('Up to date')).catch(e=>notice(e.message));
+watchDesk(async()=>{
+ if(!initialized||$('bookButton').disabled)return;
+ try{await refresh(false)}catch(e){$('mode').textContent='Sync paused · try Refresh'}
+});
+$('bookingForm').onsubmit=async e=>{e.preventDefault();let d={};for(const k of ['name','kind','item','start','end'])d[k]=$(k).value;d.name=d.name.trim();$('bookButton').disabled=true;try{if(!d.name)throw Error('Enter a guest name.');const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(!d.start||!d.end||d.start>=d.end||new Date(d.start+(d.kind==='room'?'T00:00':''))<(d.kind==='room'?today:now))throw Error('Choose valid future dates or times.');$('filterKind').value='';if(connected){if(d.kind==='room')d.quotedRate=state.hotel.rooms[d.item].price;const r=await api('/api/book',d);$('bookingStatus').textContent=r.message+' #'+r.id;await refresh()}else{let count=state.bookings.filter(b=>b.kind===d.kind&&b.item===d.item&&b.status==='confirmed'&&b.start<d.end&&b.end>d.start).length;let cap=d.kind==='room'?state.hotel.rooms[d.item].count:1;if(count>=cap)throw Error('Unavailable for those dates.');state.bookings.unshift({...d,id:Date.now(),status:'confirmed'});persist();render();$('bookingStatus').textContent='Demo booking confirmed. No real hotel reservation was made.'}notice($('bookingStatus').textContent);$('bookingPanel').hidden=true;$('bookingForm').reset();updateOptions()}catch(err){$('bookingStatus').textContent=err.message}finally{$('bookButton').disabled=false}};
+function faq(msg){let s=msg.toLowerCase(),h=state.hotel;
+ if($('speechLang').value==='hi-IN'){
+  if(/book|reserv|appointment|available|बुक|आरक्षण/.test(s))return 'नमूना बुकिंग के लिए Overview में New booking चुनें।';
+  if(/check.in|check.out|arrival|departure|चेक/.test(s))return 'चेक इन दोपहर दो बजे और चेक आउट सुबह ग्यारह बजे है।';
+  if(/rate|price|cost|room|कमरा|कमरे|किराया/.test(s))return 'प्रति रात किराया · '+Object.entries(h.rooms).map(([k,v])=>k+' ₹'+v.price.toLocaleString('en-IN')).join(', ');
+  if(/wifi|wi-fi|breakfast|pool|parking|facilit|सुविधा|नाश्ता/.test(s))return 'वाईफाई, पार्किंग, स्विमिंग पूल और नाश्ता शामिल हैं।';
+  return 'नमस्ते। आप कमरे का किराया, चेक इन या सुविधाओं के बारे में पूछ सकते हैं।';
+ }
+ if(/book|reserv|appointment|available/.test(s))return 'Use the booking form to check availability and confirm a demo reservation.';if(/check.in|check.out|arrival|departure/.test(s))return h.checkin;if(/rate|price|cost|room/.test(s))return 'Rates per night: '+Object.entries(h.rooms).map(([k,v])=>k+' ₹'+v.price.toLocaleString('en-IN')).join(', ')+'.';if(/wifi|wi-fi|breakfast|pool|parking|facilit/.test(s))return h.facilities;if(/spa|airport|restaurant/.test(s))return 'You can request '+h.services.join(', ')+'.';return 'Welcome! I can answer questions about room prices, check-in, facilities and bookings. This is a demo FAQ, not a live AI model.'}
+const cash=n=>'₹'+n.toLocaleString('en-IN');
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let basket={},orderToken='',submitting=false;
+function resetCart(){
+ $('quickGuest').value='';$('quickStay').open=false;$('stayInfo').textContent='';basket={};orderToken='';$('foodStay').value='';$('foodRoom').value='';$('foodNote').value='';$('dining').open=false;
+ $('foodMsg').textContent='';if(connected)drawCart()
+}
+function addFood(id,qty){
+ const dish=state.menu.find(v=>v.id===id);
+ if(!dish?.available||submitting)return;
+ const next=(basket[id]?.qty||0)+qty;
+ if(next>20){$('foodMsg').textContent='Maximum 20 portions per dish.';return}
+ if(next<1)delete basket[id];else basket[id]={...dish,qty:next};
+ orderToken='';drawCart();
+}
+function stayReason(b,today){
+ if(b.departed)return 'Checked out';if(b.status!=='confirmed')return 'Cancelled';
+ if(b.start>today)return 'Upcoming · starts '+b.start;
+ if(b.end===today)return 'Checkout today';
+ if(b.end<today)return 'Ended '+b.end;
+ return '';
+}
+function tomorrow(day){return new Date(Date.parse(day)+86400000).toISOString().slice(0,10)}
+function syncDelivery(){
+ const b=state.bookings.find(b=>b.id===Number($('foodStay').value));
+ const field=$('foodRoom');
+ if(field.readOnly||b?.unit||field.dataset.stay!==$('foodStay').value)field.value=b?.unit||'';
+ field.readOnly=!!b?.unit;
+ field.dataset.stay=$('foodStay').value;
+}
+$('foodStay').addEventListener('change',syncDelivery);
+function drawStays(){
+ const today=state.today, rooms=state.bookings.filter(b=>b.kind==='room');
+ const stays=rooms.filter(b=>!stayReason(b,today));
+ const other=rooms.filter(b=>stayReason(b,today));
+ const selected=$('foodStay').value;
+ const nearest=other.filter(b=>b.status==='confirmed'&&b.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0];
+ $('hotelDay').textContent='Hotel date · '+today;
+ $('foodStay').innerHTML='<option value="">'+(stays.length?'Choose a current stay':'No stay available today')+'</option>'+stays.map(b=>'<option value="'+b.id+'">#'+b.id+' · '+safe(b.name)+' · '+safe(b.item)+' · '+b.start+' → '+b.end+'</option>').join('');
+ $('foodStay').disabled=!stays.length||!!linked;
+ if(linked)$('foodStay').value=String(linked.id);
+ if(!linked&&stays.some(b=>String(b.id)===selected))$('foodStay').value=selected;
+ else if(!linked&&selected)$('stayInfo').textContent='The selected stay is no longer current. Please check the dates.';
+ syncDelivery();
+ $('noStay').hidden=!!stays.length;
+ $('stayReason').textContent=(!rooms.length?'No room bookings in this database. Signed-out sample bookings are separate.':nearest?'Booking #'+nearest.id+' for '+nearest.name+' starts '+nearest.start+'.':'No confirmed room covers today.')+' Dining is available from arrival until the day before checkout.';
+ $('otherStays').hidden=!other.length;
+ $('stayDates').innerHTML=other.map(b=>'<div>#'+b.id+' · '+safe(b.name)+' · '+safe(b.item)+'<br>'+b.start+' → '+b.end+' · <b>'+stayReason(b,today)+'</b></div>').join('');
+ const category=$('quickCategory').value;
+ $('quickCategory').innerHTML=Object.entries(state.hotel.rooms).filter(([k,r])=>r.count>0).map(([k,r])=>'<option value="'+safe(k)+'">'+safe(k)+' · '+cash(r.price)+'</option>').join('');
+ if(state.hotel.rooms[category]?.count)$('quickCategory').value=category;
+ $('quickDates').textContent=today+' → '+tomorrow(today)+' · Saves a confirmed reservation in your local hotel. Your cart stays here.';
+ return stays;
+}
+async function reloadStays(){
+ if(!connected||submitting)return;
+ $('reloadStays').disabled=true;
+ try{await refresh();$('stayInfo').textContent='Stays refreshed for '+state.today+'.'}
+ catch(e){$('stayInfo').textContent=e.message}
+ finally{$('reloadStays').disabled=false}
+}
+$('reloadStays').onclick=reloadStays;
+$('dining').ontoggle=()=>{if($('dining').open)reloadStays()};
+window.addEventListener('focus',()=>{if($('dining').open&&!$('makeStay').disabled)reloadStays()});
+$('quickGuest').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('makeStay').click()}};
+$('makeStay').onclick=async()=>{
+ const name=$('quickGuest').value.trim(),item=$('quickCategory').value;
+ if(!name){$('quickGuest').focus();$('stayInfo').textContent='Enter a guest name, such as Demo Guest.';return}
+ if(!item){$('stayInfo').textContent='No room categories in service.';return}
+ const start=state.today,end=tomorrow(start),quotedRate=state.hotel.rooms[item].price;
+ $('makeStay').disabled=true;
+ try{
+  if(!confirm('Create a confirmed reservation for '+name+'? '+item+' · '+start+' → '+end+' · '+cash(quotedRate)+' for one night. This uses one room.'))return;
+  const result=await api('/api/book',{kind:'room',name,item,start,end,quotedRate});
+  await refresh();
+  $('foodStay').value=String(result.id);syncDelivery();
+  $('quickStay').open=false;$('quickGuest').value='';
+  $('stayInfo').textContent='Booking #'+result.id+' created and selected. Check the delivery room before ordering.';
+  $('foodRoom').focus();
+ }catch(e){$('stayInfo').textContent=e.message+' Try Refresh stays or choose another category.'}
+ finally{$('makeStay').disabled=false}
+};
+function drawCart(){
+ if(!connected)return;
+ $('dining').hidden=false;
+ const stays=drawStays();
+ const items=Object.values(basket);
+ const value=items.reduce((sum,d)=>sum+d.qty*d.price,0);
+ $('foodCount').textContent=items.length?'Cart · '+cash(value):'Browse menu';
+ $('foodLines').textContent=items.map(i=>i.qty+' × '+i.name+' · '+cash(i.qty*i.price)).join('\n')||'Choose a dish to get started.';
+ $('foodTotal').textContent=cash(value);
+ $('foodList').innerHTML=state.menu.map(d=>{
+  const q=basket[d.id]?.qty||0;
+  return '<div class="foodItem"><div><small>'+safe(d.category)+'</small><b>'+safe(d.name)+'</b>'+cash(d.price)+'</div><div>'+(d.available?'<button type="button" aria-label="Remove '+safe(d.name)+'" data-food="'+d.id+'" data-delta="-1" '+(!q?'disabled':'')+'>−</button> '+q+' <button type="button" aria-label="Add '+safe(d.name)+'" data-food="'+d.id+'" data-delta="1">+</button>':'Sold out')+'</div></div>'
+ }).join('');
+ $('placeFood').disabled=!items.length||!stays.length||submitting;
+}
+function openFood(items){
+ $('dining').open=true;
+ for(const i of items)addFood(i.id,i.qty);
+
+ drawCart();$('dining').scrollIntoView({block:'nearest'})
+}
+$('foodList').onclick=e=>{const b=e.target.closest('[data-food]');if(b)addFood(+b.dataset.food,+b.dataset.delta)};
+$('emptyFood').onclick=()=>{if(!submitting)resetCart()};
+$('dining').oninput=()=>{orderToken=''};
+$('foodForm').onsubmit=async e=>{
+ e.preventDefault();if(submitting)return;
+ const stay=state.bookings.find(b=>b.id===Number($('foodStay').value));
+ const room=$('foodRoom').value.trim().toUpperCase(),items=Object.values(basket);
+ if(!stay||!items.length||!room)return;
+ voiceDesk.end();
+ if(!confirm('Place order for '+stay.name+' · Booking #'+stay.id+' · Room '+room+'?\n'+$('foodLines').textContent+'\nTotal '+$('foodTotal').textContent+' · Add to bill on delivery'))return;
+ orderToken ||= crypto.randomUUID();
+ submitting=true;$('placeFood').disabled=true;
+ try{
+  const result=await api('/api/dining/place',{booking:stay.id,revision:stay.revision,room,token:orderToken,items,note:$('foodNote').value});
+  resetCart();bubble('Order #'+result.id+' · Room '+room+' · '+cash(result.total)+' saved in the local kitchen queue.','', 'Room dining');
+  await refresh().catch(()=>{});
+ }catch(e){$('foodMsg').textContent=e.message}
+ finally{submitting=false;drawCart()}
+};
+
+let service={},draft={};
+function promptGroup(name){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
+ document.querySelectorAll('[data-group]').forEach(b=>b.hidden=b.dataset.group!==name);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>promptGroup(b.dataset.tab));
+let linked=null,proposal='',retryText='';
+function renderDesk(){
+ $('resident').hidden=!connected;
+ $('deskSetup').hidden=!!linked;
+ $('deskLive').hidden=!linked;
+ if(linked){
+  $('deskLabel').textContent='Room '+linked.room+' · '+linked.name;
+  return;
+ }
+ const rooms=state.bookings.filter(b=>b.unit&&b.status==='confirmed');
+ const pick=$('deskSelect'),old=pick.value;
+ pick.replaceChildren(new Option(rooms.length?'Choose a checked-in guest':'Check in under Admin → Stays',''));
+ for(const b of rooms)pick.add(new Option('Room '+b.unit+' · '+b.name+' · #'+b.id,b.id));
+ if(rooms.some(b=>String(b.id)===old))pick.value=old;
+ $('deskLink').disabled=!rooms.length;
+}
+function displayReview(r={}){
+ proposal=r.proposal||'';
+ $('deskReview').hidden=!proposal;
+ $('deskLines').textContent=(r.lines||[]).join('\n');
+}
+function endDesk(){
+ const key=linked?.key;
+ linked=null;promptGroup('essentials');retryText='';displayReview();renderDesk();
+ $('deskSelect').value='';$('deskHint').textContent='Staff only · Check the guest’s identity before linking a stay.';
+ if(key)api('/api/desk',{end:true,key}).catch(()=>{});
+}
+$('deskRefresh').onclick=()=>refresh().catch(e=>$('deskHint').textContent=e.message);
+$('deskEnd').onclick=()=>$('fresh').click();
+$('deskLink').onclick=async()=>{
+ if($('send').disabled)return;
+ const b=state.bookings.find(b=>b.id===Number($('deskSelect').value));
+ if(!b)return $('deskHint').textContent='Select a guest first.';
+ if(!confirm('Staff check · Have you verified '+b.name+' against booking #'+b.id+' in room '+b.unit+'? This clears the current chat, booking draft and cart.'))return;
+ $('deskLink').disabled=true;$('send').disabled=true;
+ try{
+  voiceDesk.end();voiceDesk.forget();
+  linked=await api('/api/desk',{id:b.id,revision:b.revision,unit:b.unit,verified:true});
+  history=[];service={};review({});resetCart();$('chat').replaceChildren();$('message').value='';
+  $('foodStay').value=String(b.id);syncDelivery();renderDesk();
+  bubble('Welcome, '+b.name+'. Try “The AC is broken and please send two coffees” or “Remember I prefer a quiet room”.');
+  promptGroup('requests');if(linked.preference)bubble('Saved for this stay · '+linked.preference);
+  $('chatStatus').textContent='Guest linked · 30 minutes';
+ }catch(e){$('deskHint').textContent=e.message}
+ finally{$('deskLink').disabled=false;$('send').disabled=false}
+ if(linked&&retryText){$('message').value=retryText;retryText='';send()}
+};
+document.querySelectorAll('[data-resident]').forEach(btn=>btn.onclick=()=>{
+ if($('send').disabled||!linked)return;
+ if($('message').value.trim())return $('message').focus();
+ $('message').value=btn.dataset.resident;send();
+});
+
+function serviceNote(){
+ const row=$('serviceNote');
+ row.replaceChildren();
+ const title=document.createElement('b');
+ const t=(state.requests||[]).find(x=>x.id===service.last);
+ title.textContent=service.confirm?'Cancel ticket #'+service.confirm+'?':service.pending?'Waiting for room number':service.follow?'Waiting for ticket number':t?'#'+t.id+' · '+(t.room?'Room '+t.room+' · ':'')+t.stage:service.room?'Room '+service.room:'';
+ row.hidden=!title.textContent;
+ row.append(title);
+ function button(label,message){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.onclick=()=>{if($('send').disabled||$('message').value.trim())return;$('message').value=message;send()};
+  row.append(b)
+ }
+ if(service.confirm){button('Yes, cancel','yes');button('Keep','no')}
+ else if(service.pending)button('Discard request','cancel');
+ else if(t&&!service.follow){button('Status','Status of ticket #'+t.id);if(t.priority!=='Emergency'){
+ button('Unresolved','Reopen ticket #'+t.id);if(!t.done)button('Cancel','Cancel ticket #'+t.id)}}
+}
+$('clearTrip').onclick=()=>{
+ if($('send').disabled)return;
+ voiceDesk.end();voiceDesk.forget();review({});bubble($('speechLang').value==='hi-IN'?'पूछताछ हटा दी गई।':'Stay details cleared.');
+};
+function tripSummary(d){
+ const hi=$('speechLang').value==='hi-IN';
+ const details=[d.item,d.start,d.nights&&(d.nights+(hi?' रात':Number(d.nights)===1?' night':' nights')),
+  d.guests&&(d.guests+(hi?' मेहमान':Number(d.guests)===1?' guest':' guests')),
+  d.limit&&((d.strict?' < ':' ≤ ')+cash(Number(d.limit))+(d.scope==='total'?(hi?' कुल':' total'):(hi?' प्रति रात':' per night')))].filter(Boolean);
+ $('trip').hidden=!state.integration?.enabled||!!d.action||!details.length;
+ $('tripHeading').textContent=hi?'आपकी जानकारी':'Current enquiry';
+ $('tripDetails').textContent=details.join(' · ');
+ $('clearTrip').textContent=hi?'हटाएँ':'Clear';
+}
+function review(d){
+ serviceNote();
+ draft=d||{};tripSummary(draft);
+ const profile=(state.profiles||[]).find(p=>p.guest===draft.name);
+ const old=(profile?.notes||'').split('\n').find(line=>line.startsWith('Room requests: '));
+ $('preferences').textContent=[draft.wishes?'Requested · '+draft.wishes:'',old?'Saved for this name · '+old.slice(15):''].filter(Boolean).join(' / ');
+ $('preferences').hidden=!$('preferences').textContent;
+ $('rememberBox').hidden=!draft.wishes||['cancel','rename'].includes(draft.action);
+ $('remember').checked=false;
+ $('reviewBooking').hidden=draft.step!=='review';
+ const rename=draft.action==='rename',cancel=draft.action==='cancel',edit=draft.action==='edit';
+ $('approve').textContent=rename?'Save name':cancel?'Confirm cancellation':edit?'Save changes':'Confirm booking';
+ $('nextStep').textContent=({options:'Compare room totals',guests:'Number of guests',rename_number:'Find booking',rename_name:'Correct guest name',number:'Find booking',offer:'Room recommendation',item:'Select room',start:'Arrival date',nights:'Length of stay',name:'Guest details',edit:'Edit stay',review:'Review before saving'})[draft.step]||'';
+ if(rename){
+   $('reviewText').textContent=draft.step==='review'?'#'+draft.id+' · '+draft.item+' · '+draft.start+' → '+draft.end+' | '+draft.original+' → '+draft.name:'';
+   return;
+ }
+ $('reviewText').textContent=draft.step==='review' ? (draft.id?'#'+draft.id+' · ':'')+draft.name+' · '+draft.item+' · '+draft.start+' to '+draft.end+(cancel?' · Release booking': ' · '+(draft.guests||1)+' guest(s) · ₹'+((draft.quotedRate??state.hotel.rooms[draft.item].price)*Number(draft.nights)).toLocaleString('en-IN')) : '';
+}
+$('fresh').onclick=()=>{
+ if($('send').disabled)return;
+ endDesk();voiceDesk.end();voiceDesk.forget();history=[];service={};resetCart();review({});$('chat').replaceChildren();$('message').value='';
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ bubble('Welcome to '+state.hotel.name+'! How can I help?');$('chatStatus').textContent='New guest · Previous chats remain in History';
+};
+$('discard').onclick=()=>{voiceDesk.end();review({});bubble('Draft discarded.')};
+$('approve').onclick=async()=>{
+ if(draft.step!=='review'||$('send').disabled)return;
+ const receiptSession=voiceDesk.beginText();
+ $('approve').disabled=$('send').disabled=$('discard').disabled=true;
+ try{
+ const path=draft.action==='rename'?'/api/rename/'+draft.id:draft.action==='cancel'?'/api/cancel/'+draft.id:draft.action==='edit'?'/api/edit/'+draft.id:'/api/book';
+ const result=await api(path,{...draft,remember:$('remember').checked,kind:'room'});
+ const receipt=result.message+' · #'+(result.id||draft.id)+(result.total?' · ₹'+result.total.toLocaleString('en-IN'):'');
+ review({});bubble(receipt);voiceDesk.speak(receipt,receiptSession);history.push({role:'assistant',content:receipt});
+ $('chatStatus').textContent='Saved in SQLite';await refresh();
+ }catch(e){$('chatStatus').textContent=e.message}
+ finally{$('approve').disabled=$('send').disabled=$('discard').disabled=false}
+};
+async function send(voiceId){const msg=$('message').value.trim();if(!msg||$('send').disabled)return;const id=voiceId??voiceDesk.beginText();$('approve').disabled=true;$('message').value='';$('discard').disabled=true;bubble(msg,true);$('send').disabled=true;$('chatStatus').textContent='Thinking…';try{let r;if(connected){r=await api('/api/chat',{message:msg,history,draft,service,desk:linked?.key,proposal,diningEnabled:true,language:$('speechLang').value});retryText=r.verify?msg:'';
+ if(r.expired){endDesk();history=[];resetCart();$('chat').replaceChildren()}
+ displayReview(r);
+ if(r.verify){$('resident').scrollIntoView({block:'nearest'});$('deskHint').textContent=r.reply;$('deskSelect').focus()}
+ service=r.service||{};review(r.draft);if(!r.urgent)await refresh().catch(()=>{r.mode+=' · Refresh needed'});else refresh().then(serviceNote).catch(()=>{});serviceNote();if(r.cart)openFood(r.cart)}else{r={...sampleReply(msg),mode:'Demo FAQ · no AI API'};state.chats.unshift({guest:msg,reply:r.reply,created:new Date().toISOString()});state.chats.length=Math.min(50,state.chats.length);persist();render()}history.push({role:'user',content:msg},{role:'assistant',content:r.reply});history=history.slice(-10);bubble(r.reply,false,r.mode,r.view);if(r.urgent)$('chat').lastElementChild.classList.add('urgent');$('chatStatus').textContent=r.mode;voiceDesk.speak(r.view?.speech||r.reply,id,r.urgent||!!r.cart||!!r.view?.link)}catch(e){voiceDesk.failure(id,e);$('chatStatus').textContent=e.message}finally{$('discard').disabled=false;$('send').disabled=false;$('approve').disabled=$('call').getAttribute('aria-pressed')==='true'}}
+$('chatForm').onsubmit=e=>{e.preventDefault();send()};document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{
+ if($('send').disabled)return;
+ if($('message').value.trim()){notice('Send or clear the typed message first.');return $('message').focus()}
+ $('message').value=b.dataset.prompt;send();$('chat').scrollIntoView({block:'nearest'})
+});
+// Speech stays on the device. A browser without local recognition needs whisper.cpp.
+const voiceDesk = (() => {
+  const engine = window.SpeechRecognition || window.webkitSpeechRecognition;
+  try{if(localStorage.getItem('sa-speech-language')==='hi-IN')$('speechLang').value='hi-IN'}catch{}
+  const local = {langs:[$('speechLang').value],processLocally:true};
+  const bar=$('voiceBar'), mic=$('mic'), status=$('voiceStatus'), start=$('call');
+  const hands=$('handsFree'),indicator=$('duplexState');
+  let inputMode='',silences=0,watch=null;
+  function hint(text,live=false){
+    indicator.classList.toggle('live',live);
+    indicator.textContent=text;
+  }
+  function standby(){
+    hint(hands.checked?'Mic also listens during replies · Headphones recommended':'Use headphones to reduce echo');
+  }
+  hands.onchange=standby;
+  function disarm(){
+    const old=watch;watch=null;
+    if(old)old.close();
+    standby();
+  }
+  let session=0, active=false, loop=false, release=()=>{}, retry, speaker;
+  function note(text,phase='idle'){
+    status.textContent=connected?text:'Voice requires Hotel admin sign-in.';
+    bar.dataset.phase=phase;
+    $('approve').disabled=active||$('send').disabled;
+    start.textContent=active?'End voice':'Start voice';
+    start.setAttribute('aria-pressed',String(active));
+    mic.setAttribute('aria-label',active?'Stop voice':'Dictate a message');
+    $('quiet').hidden=!speaker;
+    $('interrupt').hidden=!speaker;
+    $('speechLang').disabled=hands.disabled=active;
+  }
+  function end(message='Voice off'){
+    session++; active=loop=false;disarm();
+    clearTimeout(retry);
+    release();release=()=>{};
+    audioStop();audioStop=()=>{};
+    const playing=speaker;speaker=null;
+    if(playing)window.speechSynthesis?.cancel();
+    speaker=null;
+    note(message);
+  }
+  function current(id){return session===id && !document.hidden}
+  function failure(id,error){
+    if(current(id))end(error.name==='NotAllowedError'||error.error==='not-allowed'?
+      'Allow microphone access in browser and Mac settings, then try again.':
+      error.message||'Voice stopped. Check microphone permissions.');
+  }
+  const synth=window.speechSynthesis, picker=$('replyVoice'), info=$('voiceInfo');
+  let mac={},loading=null,lastReply='',audioStop=()=>{};
+  const locale=()=>$('speechLang').value;
+  const sample=()=>locale()==='hi-IN'?'नमस्ते। स्वागत है। मैं आपकी कैसे मदद कर सकती हूँ?':'Welcome to StayAssist. How can I help with your stay?';
+  const voiceKey=()=> 'stayassist-output-'+locale();
+  const code=s=>s.replaceAll('_','-').toLowerCase();
+  const available=()=>Array.from(synth?.getVoices()||[]).filter(v=>v.localService && code(v.lang)===code(locale()));
+  const keyOf=v=>'browser:'+v.name+'|'+v.voiceURI;
+  const missing=()=> 'No local '+locale()+' voice. Download one in Mac System Settings → Accessibility, then select Refresh voices.';
+  function populate(){
+    const prev=picker.value;
+    let wanted='';
+    try{wanted=localStorage.getItem(voiceKey())||''}catch{}
+    const choices=[['','Automatic · '+locale()],...available().map(v=>[keyOf(v),v.name+' · Browser']),...(mac[locale()]||[]).map(name=>['mac:'+name,name+' · Mac'])];
+    picker.replaceChildren(...choices.map(([id,label])=>new Option(label,id)));
+    picker.value=choices.some(([id])=>id===wanted)?wanted:'';
+    info.textContent=choices.length>1?(choices.length-1)+' local voice options · '+locale():(loading?'Checking voices…':missing());
+  }
+  function refreshVoices(){
+    if(loading)return loading;
+    if(!connected){populate();return Promise.resolve()}
+    loading=api('/api/voices').then(v=>{mac=v}).catch(()=>{mac={}}).finally(()=>{loading=null;populate()});
+    populate();
+    return loading
+  }
+  function awaitVoices(){
+    if(available().length)return Promise.resolve();
+    return new Promise(resolve=>{
+      let count=0;
+      const tick=setInterval(()=>{if(available().length||++count>=15){clearInterval(tick);resolve()}},100)
+    });
+  }
+  synth?.addEventListener?.('voiceschanged',populate);
+  picker.onchange=()=>{end();try{localStorage.setItem(voiceKey(),picker.value)}catch{}};
+  $('refreshVoice').onclick=()=>{end();refreshVoices()};
+  $('tryVoice').onclick=()=>{if($('send').disabled)return;end();$('speak').checked=true;speak(sample(),session,false,true)};
+  $('replay').onclick=()=>{if(!lastReply||$('send').disabled)return;end();$('speak').checked=true;speak(lastReply,session)};
+  function forget(){lastReply='';$('replay').disabled=true}
+  function clean(text){
+    return text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+  }
+  function echo(text,reply){
+    const phrase=clean(text);
+    // A short room selection may also occur in a list the guest just heard.
+    if(/^(standard|deluxe|suite|स्टैंडर्ड|डीलक्स|सुइट)$/.test(phrase))return false;
+    return !phrase || (' '+clean(reply)+' ').includes(' '+phrase+' ');
+  }
+  // Give the microphone ownership of this turn before cancelling output.
+  // Late playback callbacks become invalid even on synchronous cancel().
+  function takeTurn(w){
+    if(w!==watch||!current(w.id))return;
+    watch=null;session++;w.id=session;w.taken=true;
+    release=w.close;
+    const old=speaker;speaker=null;clearTimeout(retry);
+    audioStop();audioStop=()=>{};
+    if(old)synth?.cancel();
+    hint('Your turn',true);note('Listening…','listening');
+  }
+  function fallback(w){
+    if(w!==watch)return;
+    disarm();hint('Use Interrupt & speak for this reply');
+  }
+  function arm(id,reply){
+    if(!current(id)||!active||!loop||!hands.checked||draft.step==='review'||proposal||service.confirm||!speaker)return;
+    const w={id,reply,close:()=>{},taken:false};watch=w;
+    if(inputMode==='whisper'){
+      whisper(id,w).catch(()=>fallback(w));return;
+    }
+    if(inputMode!=='browser')return fallback(w);
+    try{
+      const rec=new engine();
+      rec.processLocally=true;rec.lang=locale();rec.interimResults=true;rec.continuous=false;
+      let finalText='',timer;
+      w.close=()=>{
+        clearTimeout(timer);
+        rec.onstart=rec.onresult=rec.onend=rec.onerror=null;
+        try{rec.abort()}catch{}
+      };
+      rec.onstart=()=>{if(w===watch)hint('Mic on · Speak to interrupt',true)};
+      rec.onresult=e=>{
+        if(!current(w.id)||(!w.taken&&w!==watch))return;
+        const rows=Array.from(e.results);
+        const join=parts=>parts.map(r=>r[0].transcript.trim()).join(' ');
+        const text=join(rows);
+        if(!w.taken){
+          if(echo(text,reply))return;
+          takeTurn(w);
+          timer=setTimeout(()=>{if(current(w.id))received('',w.id)},22000);
+        }
+        finalText=join(rows.filter(r=>r.isFinal));
+        status.textContent=text;
+      };
+      rec.onend=()=>{
+        if(!w.taken)return fallback(w);
+        if(current(w.id))received(echo(finalText,reply)?'':finalText,w.id)
+      };
+      rec.onerror=()=>{
+        if(!w.taken)return fallback(w);
+        if(current(w.id))received('',w.id)
+      };
+      rec.start();
+    }catch{fallback(w)}
+  }
+  function speak(text,id,urgent=false,testing=false){
+    if(!current(id))return;
+    if(!connected)return;
+    if(!testing){lastReply=text;$('replay').disabled=false}
+    if(urgent||proposal)loop=false;
+    const lang=locale(),hi=lang==='hi-IN',speed=Number($('speed').value);
+    const valid=()=>current(id)&&lang===locale();
+    const spoken=text.replace(/(\d+) × /g,hi?'$1 बार ':'$1 times ').replace(/(\d+)\s*ms\b/g,'$1 milliseconds').replace(/₹([\d,]+)/g,(_,n)=>n.replaceAll(',','')+(hi?' रुपये':' rupees'))
+      .replace(/\b\d{4}-\d\d-\d\d\b/g,x=>new Date(x+'T12:00').toLocaleDateString(lang,{month:'long',day:'numeric',year:'numeric'}))
+      .replaceAll(' → ',hi?' से ':' to ').replaceAll(' · ', '. ').replace(/\s+available\s*\. /g,' available. ').replace(/#(\d+)/g,hi?'नंबर $1':'number $1');
+    function next(){
+      if(!valid())return;
+      disarm();clearTimeout(retry);audioStop();audioStop=()=>{};speaker=null;
+      if(active && loop && (draft.step!=='review'||service.pending||service.confirm||service.follow)){
+        note('Your turn in a moment…');
+        retry=setTimeout(()=>listen(id),280);
+      }else end(testing?'Test complete · '+lang:draft.step==='review'?'Review and confirm by hand.':'Voice off');
+    }
+    if(!$('speak').checked)return next();
+    speaker={};note('Preparing voice…','waiting');
+    async function useMac(name=''){
+      if(!valid())return;
+      clearTimeout(retry);
+      if(!connected)return end(missing());
+      const controller=new AbortController();
+      let audio,url;
+      audioStop=()=>{
+        controller.abort();
+        if(audio){audio.onended=audio.onerror=null;audio.pause();audio.removeAttribute('src')}
+        if(url)URL.revokeObjectURL(url)
+      };
+      retry=setTimeout(()=>{if(valid())end('Mac playback timed out. Try another voice.')},90000);
+      try{
+        const res=await fetch('/api/speech',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locale:lang,text:spoken,voice:name}),signal:controller.signal});
+        if(!res.ok)throw Error((await res.json()).error||missing());
+        const blob=await res.blob();
+        if(!valid())return;
+        audio=new Audio();url=URL.createObjectURL(blob);audio.src=url;audio.playbackRate=speed;
+        audio.onended=next;audio.onerror=()=>{if(valid())end('Audio could not play. Try a browser voice.')};
+        note('Speaking · Mac · '+lang,'speaking');
+        await audio.play();if(valid()&&speaker&&!audio.ended)arm(id,spoken)
+      }catch(e){if(valid())end(e.name==='NotAllowedError'?'Allow sound for this site and click Replay.':e.message)}
+    }
+    function useBrowser(v){
+      if(!valid())return;
+      const u=new SpeechSynthesisUtterance(spoken);
+      speaker=u;u.voice=v;u.lang=lang;u.rate=speed;
+      let started=false;
+      const failed=()=>{
+        if(!valid()||speaker!==u)return;
+        speaker={};clearTimeout(retry);u.onend=u.onerror=u.onstart=null;synth.cancel();
+        if(!started&&connected)useMac();
+        else end('Playback stopped. Try a Mac voice and Replay.')
+      };
+      u.onstart=()=>{if(!valid()||speaker!==u)return;started=true;clearTimeout(retry);retry=setTimeout(failed,120000);arm(id,spoken)};
+      u.onend=()=>{if(speaker===u)next()};u.onerror=failed;
+      note('Speaking · '+v.name+' · '+lang,'speaking');
+      retry=setTimeout(failed,5500);
+      try{if(synth.paused)synth.resume();synth.speak(u)}catch{failed()}
+    }
+    function choose(){
+      if(!valid())return;
+      const selection=picker.value;
+      if(selection.startsWith('mac:'))return useMac(selection.slice(4));
+      const voices=available();
+      const match=voices.find(v=>keyOf(v)===selection)||voices.find(v=>v.default)||voices[0];
+      if(match&&window.SpeechSynthesisUtterance)return useBrowser(match);
+      return useMac((mac[lang]||[])[0])
+    }
+    if(available().length||picker.value.startsWith('mac:'))choose();
+    else Promise.all([awaitVoices(),loading||refreshVoices()]).then(choose);
+  }
+  function received(text,id){
+    if(!current(id))return;
+    release();release=()=>{};
+    text=text.trim();
+    standby();
+    if(!text){
+      if(!loop)return end('No speech detected. Try again.');
+      if(++silences>=3)return end('Voice paused after silence. Start voice when ready.');
+      note('Still here · Listening again…','listening');
+      retry=setTimeout(()=>listen(id),350);return
+    }
+    silences=0;
+    if(loop&&/^(repeat|please repeat|say that again|repeat that|फिर से बोलो|दोहराएँ|दोहराओ)$/.test(clean(text))&&lastReply){
+      if($('speak').checked)return speak(lastReply,id);
+      bubble(lastReply);return listen(id)
+    }
+    if(/^(stop listening|end voice|end call|stop voice|goodbye|bye|कॉल बंद करो|कॉल खत्म करो|बंद करो|अलविदा)$/.test(clean(text)))return end();
+    if($('message').value.trim())return end('Your typed message is still here.');
+    $('message').value=text;
+    if(!loop){end('Check your words, then press Send.');$('message').focus();return}
+    note('Thinking…','waiting');
+    send(id);
+  }
+  async function listen(id){
+    if(!current(id))return;
+    try{
+      note('Checking local speech…');
+      if(engine && engine.available && 'processLocally' in engine.prototype){
+        let pack;
+        try{pack=await engine.available(local)}catch{}
+        if(!current(id))return;
+        if(pack==='available'){
+          inputMode='browser';const rec=new engine();
+          rec.processLocally=true;rec.lang=local.langs[0];rec.interimResults=true;rec.continuous=false;
+          let finalText='',timer;
+          release=()=>{clearTimeout(timer);rec.onend=rec.onresult=rec.onerror=null;rec.abort()};
+          rec.onresult=e=>{
+            if(!current(id))return;
+            const parts=Array.from(e.results);
+            const join=rows=>rows.map(r=>r[0].transcript.trim()).join(' ');
+            status.textContent=join(parts);
+            finalText=join(parts.filter(r=>r.isFinal));
+          };
+          rec.onerror=e=>e.error==='no-speech'?received('',id):failure(id,{error:e.error,message:'Speech input stopped ('+e.error+'). Try again.'});
+          rec.onend=()=>{clearTimeout(timer);release=()=>{};received(finalText,id)};
+          rec.start();note('Listening…','listening');
+          timer=setTimeout(()=>{if(current(id))received(finalText,id)},22000);
+          return;
+        }
+        $('installPack').hidden=!['downloadable','downloading'].includes(pack)||!engine.install;
+      }
+      const available=await api('/api/voice');
+      if(!current(id))return;
+      if(available.whisper && (local.langs[0]!=='hi-IN'||available.multilingual))return await whisper(id);
+      end($('installPack').hidden?'Local speech unavailable. See Whisper setup in START-HERE.txt.':'Install language pack once, then start voice.');
+    }catch(e){failure(id,e)}
+  }
+  async function whisper(id,w=null){
+    if(!w)inputMode='whisper';
+    const live=()=>current(id)&&(!w||w.taken||watch===w);
+    const cleanup=fn=>{if(w&&!w.taken)w.close=fn;else release=fn};
+    if(!navigator.mediaDevices?.getUserMedia)throw Error('Enable microphone access on localhost.');
+    const ctx=new AudioContext({sampleRate:16000});
+    cleanup(()=>{ctx.close()});
+    await ctx.resume();
+    if(!live())return;
+    const audio=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+    if(!live()){audio.getTracks().forEach(t=>t.stop());return}
+    let node,timer;
+    cleanup(()=>{
+      clearTimeout(timer);
+      if(node){node.onaudioprocess=null;node.disconnect()}
+      audio.getTracks().forEach(t=>t.stop());ctx.close();
+    });
+    if(ctx.sampleRate!==16000)throw Error('This browser cannot capture 16 kHz audio.');
+    const input=ctx.createMediaStreamSource(audio);
+    node=ctx.createScriptProcessor(2048,1,1);
+    const pcm=new Int16Array(320000);
+    let pos=0,last=0,voiced=0,finished=false;
+    async function finish(){
+      if(!live()||finished)return;
+      finished=true;release();
+      const controller=new AbortController();
+      release=()=>controller.abort();
+      if(voiced<2)return received('',id);
+      note('Transcribing locally…','waiting');
+      try{
+        const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Speech-Language':local.langs[0]},
+          body:pcm.slice(0,pos),signal:controller.signal});
+        const data=await r.json();
+        if(!r.ok&&data.error?.startsWith('No speech recognized'))return received('',id);
+        if(!r.ok)throw Error(data.error);
+        received(w&&echo(data.text,w.reply)?'':data.text,id);
+      }catch(e){failure(id,e)}
+    }
+    if(!w)timer=setTimeout(finish,20000);
+    else hint('Mic on · Speak to interrupt',true);
+    let loud=0;
+    node.onaudioprocess=e=>{
+      if(!live()||finished)return;
+      const buf=e.inputBuffer.getChannelData(0);
+      // Retain just a short lead-in while the receptionist is talking.
+      if(w&&!w.taken&&pos>=8192){
+        pcm.copyWithin(0,pos-6144,pos);pos=6144;
+      }
+      let energy=0;
+      for(const v of buf){
+        if(pos===pcm.length)break;
+        energy+=v*v;pcm[pos++]=Math.max(-32768,Math.min(32767,v*32767));
+      }
+      const rms=Math.sqrt(energy/buf.length);
+      if(w&&!w.taken){
+        loud=rms>.026?loud+1:0;
+        if(loud<2)return;
+        takeTurn(w);id=w.id;voiced=2;last=pos;
+        timer=setTimeout(finish,20000);
+      }else if(rms>.012){last=pos;voiced++}
+      if(pos===pcm.length || (voiced>=2 && pos-last>16000) || (!last && pos>128000))finish();
+    };
+    input.connect(node);node.connect(ctx.destination);
+    if(!w)note('Listening · Whisper','listening');
+  }
+  function toggle(continuous){
+    if(active)return end();
+
+    if(!connected)return end('Sign in through Hotel admin to use voice.');
+    if($('send').disabled || $('message').value.trim())return end('Finish the current message first.');
+    end();silences=0;active=true;loop=continuous;listen(session);
+  }
+  $('installPack').onclick=async()=>{
+    $('installPack').disabled=true;
+    try{
+      note('Installing language pack…');
+      const ok=await engine.install(local);
+      $('installPack').hidden=ok;
+      note(ok?'Language ready. Start voice.':'Installation failed. Try Whisper instead.');
+    }catch{note('Could not install the language pack. See START-HERE.txt.')}
+    finally{$('installPack').disabled=false}
+  };
+  $('interrupt').onclick=()=>{end();toggle(true)};
+  $('speechLang').onchange=()=>{
+    try{localStorage.setItem('sa-speech-language',locale())}catch{}
+    end('Local voice · '+$('speechLang').selectedOptions[0].textContent);forget();
+    local.langs=[locale()];$('installPack').hidden=true;populate();refreshVoices();
+  };
+  mic.onclick=()=>toggle(false);
+  start.onclick=()=>toggle(true);
+  $('quiet').onclick=()=>end();
+  $('speak').onchange=()=>{if(speaker)end()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});
+  window.addEventListener('pagehide',()=>end());
+  local.langs=[locale()];populate();
+  return {end,speak,forget,refreshVoices,beginText(){end();return session},failure};
+})();
+
+
+async function initDemo(){
+ $('bookButton').disabled=$('send').disabled=$('newBooking').disabled=true;
+ try{
+  const session=await api('/api/session');
+  if(session.user){
+   state=await api('/api/state');connected=true;$('speechLang').disabled=false;
+   $('mode').textContent=state.integration.source+' · local staff desk';
+   $('assistantMode').textContent=state.integration.enabled?'Hotel availability · Enquiries only':'Bookings & guest services';
+   if(state.integration.enabled){
+    document.querySelector('[data-tab="changes"]').hidden=true;
+    const first=document.querySelector('[data-group="essentials"]');
+    const correction=document.querySelector('[data-prompt="Change my name"]');
+    correction.dataset.group='essentials';correction.hidden=false;
+    first.textContent='Explore rooms';first.dataset.prompt='I want to book a room';
+    $('newBooking').textContent='+ Simulator booking';
+   }
+   voiceDesk.refreshVoices()
+  }else{loadDemo();sampleSetup()}
+  $('hotelName').textContent=state.hotel.name;updateOptions();
+  bubble(connected&&state.integration.enabled?'Welcome to '+state.hotel.name+'! Tell me your dates and group size. I can check the hotel’s rates.':connected?'Welcome to '+state.hotel.name+'! Try “Book a Deluxe tomorrow”.':'Sample desk · Sign in via Hotel admin for live hotel records and voice.');
+  $('bookButton').disabled=$('send').disabled=$('newBooking').disabled=false;
+  initialized=true;
+  if(!connected){
+   document.querySelector('.duplex').hidden=true;for(const id of ['voiceOptions','call','mic','replay'])$(id).hidden=true;
+   $('speak').parentElement.hidden=true;
+   $('voiceStatus').textContent='Voice requires Hotel admin sign-in.';
+  }
+  const route=location.hash.slice(1);
+  if(['appointments','reservations'].includes(route))startBooking(route==='appointments'?'service':'room');
+  else if(['checkin','facilities'].includes(route)){show('reception');$('message').value=route==='checkin'?'When is check-in?':'What facilities do you have?'}
+  else show(route||(connected&&state.integration.enabled?'reception':'dashboard'))
+ }catch(e){$('mode').textContent='Unavailable · '+e.message;console.error(e)}
+}
+initDemo();
+</script></body></html>

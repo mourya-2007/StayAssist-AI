@@ -1,0 +1,22 @@
+# Hotel records and SQLite sidecars
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.bak
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+# Local models, audio and Python environments
+models/
+*.bin
+*.wav
+*.webm
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

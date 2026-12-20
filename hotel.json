@@ -1,0 +1,27 @@
+{
+  "name": "The Palm Hotel",
+  "checkin": "Check-in is at 2 PM and checkout is at 11 AM.",
+  "facilities": "Complimentary Wi-Fi, parking, swimming pool and breakfast are included.",
+  "rooms": {
+    "Standard": {
+      "count": 5,
+      "price": 2500,
+      "capacity": 2
+    },
+    "Deluxe": {
+      "count": 3,
+      "price": 4000,
+      "capacity": 2
+    },
+    "Suite": {
+      "count": 2,
+      "price": 6500,
+      "capacity": 4
+    }
+  },
+  "services": [
+    "Spa",
+    "Airport transfer",
+    "Restaurant table"
+  ]
+}

@@ -1,0 +1,351 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StayAssist · Hotel management</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--bg:#f6f5f0;--paper:#fffefa;--ink:#212420;--dim:#656961;--line:#e6e4dc;--green:#267062;--soft:#f5e6d5;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}body.dark{color-scheme:dark;--bg:#111315;--paper:#1b1e20;--ink:#f5f4ed;--dim:#b3b7b9;--line:#343739;--green:#85d3bd;--soft:#4a372b}
+[hidden]{display:none!important}button,input,textarea,select,a{font:inherit;color:inherit}button,a{text-decoration:none;cursor:pointer;transition:.18s}button,.btn{display:inline-flex;align-items:center;gap:9px;justify-content:center;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:10px 15px;font-weight:550;font-size:14px}button:hover,.btn:hover{border-color:#de924e;transform:translateY(-1px)}.primary{background:linear-gradient(#ffc58f,#f89b55);color:#281a10;border-color:#ea9654;box-shadow:0 5px 16px #ff91331c}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-1px;font-weight:700}.brand svg{color:#ffa765;width:34px;height:34px}aside{position:fixed;inset:0 auto 0 0;width:218px;background:#141718;color:white;padding:30px 16px;display:flex;flex-direction:column;gap:28px;overflow:auto}aside .brand{padding-left:10px}nav{display:grid;gap:6px}aside button{background:none;border:0;color:#c6c8c8;justify-content:start;width:100%;padding:13px}aside button:hover,aside .active{background:#302c28;color:#ffc08b}aside svg{width:19px;height:19px}aside small{color:#a7afad;display:block;padding:10px;overflow-wrap:anywhere}aside section{margin-top:auto}main{margin-left:218px;padding:30px clamp(18px,4vw,65px);max-width:1650px}.row,header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.052em;line-height:1.2;margin:28px 0 9px}h2{font-size:19px;letter-spacing:-.6px}small,.sub,label,th{font-size:13px;color:var(--dim)}.sub{margin:3px 0 22px;font-size:14px}article,#login{padding:clamp(17px,2vw,29px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 16px #00000003;min-width:0;overflow-wrap:anywhere}.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:18px}.dual{display:grid;grid-template-columns:1.55fr 1fr;gap:17px;margin-bottom:18px}.num{font-size:clamp(25px,2.2vw,38px);letter-spacing:-1.5px;font-weight:600;margin:9px 0}.lead{background:radial-gradient(ellipse at right top,#594437,#222424 74%);color:white}.lead small{color:#ffcc9e}.tag{color:var(--green);font-size:13px;font-weight:550}.chart{height:210px;display:flex;gap:4%;padding:18px 0 2px}.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;min-width:0}.bar{width:80%;background:linear-gradient(#ffbe80,#ee8846);border-radius:7px 7px 3px 3px;min-height:3px;animation:rise .45s ease;transform-origin:bottom}.day small{font-size:12px}
+@keyframes rise{from{transform:scaleY(.1)}}.line{padding:15px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap}td,th{padding:15px 14px 15px 0;border-bottom:1px solid var(--line)}input,textarea,select{border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:11px;width:100%;min-width:0}textarea{resize:vertical}label{display:grid;gap:5px;margin:16px 0}label input,label textarea{color:var(--ink);font-size:15px}.row input,.row select{width:auto;max-width:100%}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292723;color:white;padding:13px 20px;border-radius:13px;z-index:5;max-width:95vw}#notice:empty{display:none}#gate{display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse at 50% 110%,#865233,#252121 43%,#111315 77%);padding:20px}#login{width:min(420px,100%);padding:34px}#login button{width:100%;margin:8px 0 20px}#login h1{font-size:33px}.request{white-space:pre-wrap;margin:14px 0}.list{display:grid;gap:14px}#content{animation:enter .25s ease-out}@keyframes enter{from{opacity:.2;transform:translateY(6px)}}@media(max-width:980px){.dual{grid-template-columns:1fr}aside{position:static;width:100%;gap:12px;padding:14px}nav{display:flex;overflow:auto}aside button{width:auto;white-space:nowrap;padding:10px}aside section{position:absolute;top:9px;right:9px}aside section small{display:none}main{margin:0;padding:18px}}@media(max-width:540px){.grid{grid-template-columns:1fr}.chart{gap:1%}header .row{gap:5px}.row button,.btn{padding:9px}.brand{font-size:19px}#notice{width:90%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.requestCard{border-left:4px solid #70b7a6}.requestCard h2{margin-top:8px}.requestCard .level{font-size:12px;padding:4px 10px;border-radius:15px;background:var(--soft)}.requestCard[data-level="High"]{border-color:#ee9857}.requestCard[data-level="Emergency"]{border-color:#e25c4b}.requestCard[data-level="Emergency"] .level,#alert button{background:#a83222;color:white}.requestFields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.requestFields label{min-width:0;margin:10px 0 0}.requestCard details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.requestCard summary{cursor:pointer;font-size:14px;font-weight:600}#alert button{width:100%;margin:14px 0}.foodTabs{margin:18px 0}.foodTabs button{margin-right:6px}.menuGrid,.kitchen{grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));margin-top:15px;align-items:start}.sell{display:flex;align-items:center}.sell input{width:auto}.kitchen h2{margin:14px 0 4px}#folio{max-width:800px}#folio h1{font-size:30px}@media print{aside,header,.foodTabs,#alert,#notice,#content>h1,#content>.sub{display:none!important}main{margin:0;padding:0}body,#folio{background:white!important;color:black!important}#folio{border:none}#folio small{color:#444}.line{break-inside:avoid}}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
+.unit{display:grid;align-content:start;gap:6px;border:1px solid #77a79366;background:#78bea21a;padding:14px;border-radius:15px;font-size:14px;overflow-wrap:anywhere}
+.unit strong{font-size:27px}.unit.Occupied{background:#769fee18;border-color:#769fee77}.unit.Cleaning{background:#f2ab521c;border-color:#da8e4077}
+.unit button{padding:6px}.line.row{flex-wrap:wrap;gap:10px}.line.row p{margin:4px 0}
+.roomPicker{display:flex;flex-wrap:wrap;align-items:center;gap:7px;max-width:390px}.roomPicker select{max-width:155px;width:auto}.roomPicker button{padding:9px}.roomPicker small{width:100%;white-space:normal}
+#transcript{background:var(--bg);padding:14px;border-radius:16px;max-height:42vh;min-height:145px;overflow:auto;margin:16px 0}
+.utter{padding:11px 14px;border:1px solid var(--line);background:var(--paper);border-radius:14px 14px 14px 2px;margin:8px 0;max-width:92%;width:fit-content;overflow-wrap:anywhere}
+.utter small{display:block;font-size:11px;font-weight:700;color:var(--green);margin-bottom:4px}
+.caller{margin-left:auto;background:var(--soft);border-radius:14px 14px 2px}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.keys button{font-size:13px;padding:7px 10px}.keys b{color:var(--green)}
+#callText{flex:1;min-width:100px}#endCall{margin-top:14px}
+aside{overflow-y:auto}
+</style></head><body>
+<div id="gate" hidden><form id="login"><div class="brand"></div><h1 id="heading">Admin sign in</h1><p class="sub" id="hint">Manage your hotel on this computer.</p><label>Username<input name="user" autocomplete="username" required minlength="2" maxlength="60"></label><label>Password<input id="pass" type="password" name="password" autocomplete="current-password" maxlength="256" required></label><button class="primary" id="submit">Sign in</button><a href="/">← Back to StayAssist</a></form></div>
+<div id="shell" hidden><aside><a href="/" class="brand"></a><nav id="nav"></nav><section><small id="user"></small><button id="logout">Sign out ↗</button></section></aside>
+<main><header><b id="property"></b><div class="row"><button id="theme"></button><button id="reload">Refresh</button><a class="btn primary" href="/demo" target="_blank" rel="noopener">Front desk ↗</a></div></header><div id="sourceLabel" class="line" hidden></div><div id="alert" role="alert"></div><div id="content"></div></main></div>
+<div id="notice" role="status"></div>
+<script src="/rooms.js"></script><script>
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=v=>'₹'+v.toLocaleString('en-IN');
+const icons={Overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',Calls:'M6 3H3c0 10 8 18 18 18v-5l-5-2-2 2a16 16 0 0 1-6-6l2-2-2-5z',Integration:'M9 3v5m6-5v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v3',Stays:'M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-5h4v5',Bookings:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',Rooms:'M2 20V5m0 10h20v5M6 15V9h12q4 0 4 6M11 9v6',Dining:'M4 3v6q3 5 6 0V3M7 3v18M19 21V3q-6 2-5 10h5',Billing:'M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 5h6',Guests:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',Staff:'M4 3h16v18H4zM8 9l3 3 5-5M8 16h8',Settings:'M3 7h7m4 0h7M3 17h11m4 0h3M10 4h4v6h-4zM14 14h4v6h-4z'};
+const svg=path=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="'+path+'"/></svg>';
+document.querySelectorAll('.brand').forEach(b=>b.innerHTML=svg('M2 19h20M4 16a8 8 0 0 1 16 0H4M12 8V5M10 5h4M6 22h12')+'StayAssist');
+const key=location.hash.startsWith('#setup=')?location.hash.slice(7):'';
+if(key)history.replaceState(null,'','/admin');
+let data,page='Overview',week,staffOnly=true,timer,chart='n';
+function notice(t){$('notice').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',4500)}
+function theme(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode';localStorage.setItem('sa-theme',dark?'dark':'light')}
+theme(localStorage.getItem('sa-theme')==='dark');
+$('theme').onclick=()=>theme(!document.body.classList.contains('dark'));
+async function api(path,body){
+ const response=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(response.status===401&&path!=='login'){location.replace('/admin');throw Error('Session expired.')}
+ const x=await response.json();if(!response.ok)throw Error(x.error);if(body!==undefined)signalDesk();return x
+}
+async function boot(){
+ const session=await api('session');
+ if(!session.user){
+  $('gate').hidden=false;
+  if(session.setup){
+   $('heading').textContent='Create your admin';
+   $('hint').textContent=key?'Choose a password with at least 12 characters.':'Open the private setup link printed in Terminal.';
+   $('submit').disabled=!key;$('submit').textContent='Create account';$('pass').autocomplete='new-password';$('pass').minLength=12;
+  }
+  return;
+ }
+ $('user').textContent='Signed in as '+session.user;
+ await load();$('shell').hidden=false
+}
+$('login').onsubmit=async e=>{e.preventDefault();$('submit').disabled=true;try{await api('login',{...Object.fromEntries(new FormData(e.target)),key});location.replace('/admin')}catch(e){notice(e.message);$('submit').disabled=false}};
+$('logout').onclick=async()=>{try{await api('logout',{});localStorage.setItem('sa-logout',String(Date.now()));location.replace('/admin')}catch(e){notice(e.message)}};
+addEventListener('storage',e=>{if(e.key==='sa-logout')location.reload();if(e.key==='sa-theme')theme(e.newValue==='dark')});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+let serial=0;async function load(){const n=++serial,next=await api('state');if(n!==serial)return;data=next;week??=data.today;$('property').textContent=data.hotel.name;draw()}
+$('reload').onclick=()=>load().catch(e=>notice(e.message));
+const openTasks=()=>data.requests.filter(r=>!r.done);
+const metric=(label,n,foot,cls='')=>'<article class="'+cls+'"><small>'+label+'</small><div class="num">'+n+'</div><small>'+foot+'</small></article>';
+const days=(b)=>(Date.parse(b.end)-Date.parse(b.start))/86400000;
+const describe=b=>b.kind==='room'&&b.rate!=null?money(b.rate*days(b)):'—';
+const table=rows=>rows.length?'<div class="scroll"><table><thead><tr><th>Guest</th><th>Room / service</th><th>Start</th><th>End</th><th>Base value</th><th>Status</th></tr></thead><tbody>'+rows.map(b=>'<tr><td>#'+b.id+' · '+esc(b.name)+(b.email?'<br><small>'+esc(b.email)+' '+esc(b.phone)+'</small>':'')+'</td><td>'+esc(b.item)+'</td><td>'+esc(b.start.replace('T',' '))+'</td><td>'+esc(b.end.replace('T',' '))+'</td><td>'+describe(b)+'</td><td class="'+(b.status==='confirmed'?'tag':'')+'">'+esc(b.unit?(b.departed?'Checked out':'In house')+' · '+b.unit:b.planned?'Assigned · '+b.planned:b.status)+(page==='Bookings'&&b.kind==='room'&&b.status==='confirmed'&&!b.unit&&b.end>data.today?roomPicker(data,b):'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="line">No matching bookings.</p>';
+function overview(){
+ const rooms=Object.values(data.hotel.rooms).reduce((a,r)=>a+r.count,0);
+ const stays=data.bookings.filter(b=>b.kind==='room'&&b.status!=='cancelled');
+ const dates=Array.from({length:7},(_,i)=>new Date(Date.parse(week)+i*86400000).toISOString().slice(0,10));
+ const series=dates.map(day=>{
+  const nightly=stays.filter(b=>b.start<=day&&day<b.end&&(!b.departed||day<b.departed.slice(0,10)));
+  return {day,n:nightly.length,value:nightly.reduce((a,b)=>a+(b.rate||0),0),arrivals:stays.filter(b=>b.start===day).length}
+ });
+ const revenue=series.reduce((a,b)=>a+b.value,0);
+ const peak=chart==='n'?Math.max(1,rooms):Math.max(...series.map(s=>s[chart]),1);
+ const pct=rooms?Math.round(100*series.reduce((a,b)=>a+b.n,0)/(7*rooms))+'%':'—';
+ const upcoming=stays.filter(b=>b.start>=week&&b.start<=dates[6]).sort((a,b)=>a.start.localeCompare(b.start));
+ const bars=series.map(s=>'<div class="day" title="'+s.day+' · '+money(s.value)+'"><small>'+(chart==='value'?new Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1}).format(s.value):s[chart])+'</small><div class="bar" style="height:'+Math.round(133*s[chart]/peak)+'px"></div><small>'+s.day.slice(8)+'</small></div>').join('');
+ const breakdown=series.map(s=>'<div class="line row"><small>'+s.day+' · '+s.arrivals+' in</small><b>'+money(s.value)+'</b></div>').join('');
+ return '<div class="row"><h1>Hotel overview</h1><label>Week starting<input type="date" id="week" max="9999-12-24" value="'+week+'"></label></div><p class="sub">Confirmed stays · '+week+' through '+dates[6]+'</p><div class="grid">'+metric('Booked room value',money(revenue),'Before tax · payments excluded','lead')+metric('Occupancy',pct,rooms+' rooms in inventory')+metric('Arrivals',upcoming.length,'During this week')+metric('Staff requests',openTasks().length,'Open now · all dates')+'</div><div class="dual"><article><div class="row"><h2>Weekly trends</h2><select id="chartType" aria-label="Chart metric"><option value="n">Occupied rooms</option><option value="arrivals">Arrivals</option><option value="value">Room value (₹)</option></select></div><small>By night · day of month</small><div class="chart">'+bars+'</div><div class="row line"><h2>Arrivals</h2><button data-go="Bookings">View bookings →</button></div>'+table(upcoming.slice(0,4))+'</article><article><h2>Daily room value</h2><small>Check-ins and booked revenue</small>'+breakdown+'</article></div>'
+}
+function field(title,key,value,type='text',max=100,low=1){
+ const attrs=' name="'+key+'" maxlength="'+max+'" '+(type==='number'?'min="'+low+'" max="'+max+'" ':'')+(['notes','contact','instructions'].includes(key)?'':'required');
+ return '<label>'+title+(type==='area'?'<textarea rows="4" '+attrs+'>'+esc(value)+'</textarea>':'<input type="'+type+'" '+attrs+' value="'+esc(value)+'">')+'</label>'
+}
+const save='<button class="primary">Save changes</button>';
+function rooms(){
+ return '<div class="grid">'+Object.entries(data.hotel.rooms).map(([item,r])=>'<article><form data-api="room"><h2>'+esc(item)+'</h2><input type="hidden" name="item" value="'+esc(item)+'">'+field('Nightly price (₹)','price',r.price,'number',10000000)+field('Rooms in service','count',r.count,'number',10000,0)+field('Guests per room','capacity',r.capacity,'number',100)+save+'</form></article>').join('')+'</div>'
+}
+let department='All departments';
+const options=(list,chosen)=>list.map(x=>'<option '+(x===chosen?'selected':'')+'>'+esc(x)+'</option>').join('');
+function requestCard(t){
+ const assignee=data.staff.find(m=>m.id===t.assignee)?.name||'Unassigned';
+ const members=data.staff.map(m=>'<option value="'+m.id+'" '+(t.assignee===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('');
+ return `<article class="requestCard" data-level="${esc(t.priority)}">
+ <div class="row"><small>#${t.id} · ${esc(t.created)} UTC</small><strong class="level">${esc(t.priority)}</strong></div>
+ <h2>${t.room?'Room '+esc(t.room)+' · ':''}${esc(t.topic)}</h2>
+ <p class="request">${esc(t.body)}</p>
+ <div class="row"><span class="tag">${esc(t.stage)} · ${esc(t.department)}</span><small>${esc(assignee)}</small></div>
+ ${t.eta?'<p>ETA · '+esc(t.eta)+'</p>':''}${t.update_text?'<p class="request">'+esc(t.update_text)+'</p>':''}
+ <details><summary>Manage request</summary>
+ <form data-api="request">
+ <input type="hidden" name="id" value="${t.id}"><input type="hidden" name="version" value="${t.version}">
+ <div class="requestFields"><label>Department<select name="department">${options(data.departments,t.department)}</select></label>
+ <label>Priority<select name="priority">${options(data.priorities,t.priority)}</select></label>
+ <label>Team member<select name="member"><option value="">Unassigned</option>${members}</select></label>
+ <label>Status<select name="stage">${options(data.stages,t.stage)}</select></label></div>
+ <label>Estimated arrival · local date and time<input name="eta" maxlength="80" placeholder="Awaiting staff estimate" value="${esc(t.eta)}"></label>
+ <label>Update visible to guest<textarea rows="2" maxlength="400" name="update_text">${esc(t.update_text)}</textarea></label>
+ <button class="primary">Save request</button></form></details></article>`;
+}
+function staff(){
+ const list=data.requests.filter(t=>(!staffOnly||!t.done)&&(department==='All departments'||t.department===department));
+ return '<div class="dual"><div><div class="row"><h2>'+openTasks().length+' open requests</h2><button id="filter">'+(staffOnly?'Show all':'Only open')+'</button></div><label>Filter by department<select id="department">'+options(['All departments',...data.departments],department)+'</select></label><div class="list">'+(list.map(requestCard).join('')||'<article>No matching requests.</article>')+'</div></div><div><article><h2>Team roster</h2><form data-api="staff">'+field('Staff name','name','','text',60)+'<button class="primary">Add member</button></form>'+data.staff.map(s=>'<div class="line row">'+esc(s.name)+'<small>'+openTasks().filter(r=>r.assignee===s.id).length+' assigned</small></div>').join('')+'<p class="line"><small>Assignments stay on this computer. Contact staff directly for urgent help.</small></p></article></div></div>'
+}
+let callState=null,dialogue=[],calling=false,unsent='';
+function callsPage(){
+ const on=callState&&!callState.ended;
+ return `<div class="dual"><article>
+ <div class="row"><h2>Call simulator</h2><small>LOCAL TEST</small></div>
+ <p>Type what the caller would say, or use the keypad. No phone charges.</p>
+ <div role="log" id="transcript">${dialogue.map(([who,s])=>`<div class="utter ${who==='Caller'?'caller':''}"><small>${who}</small>${esc(s)}</div>`).join('')||'<p>Start a test call to see how the conversation would flow.</p>'}</div>
+ ${on?`<div class="keys">${[['1','English'],['2','हिन्दी'],['0','Callback'],['9','Confirm callback']].map(([k,v])=>`<button data-tone="${k}" ${calling?'disabled':''}><b>${k}</b> ${v}</button>`).join('')}</div>
+ <div class="row"><input id="callText" maxlength="500" aria-label="Caller speech" placeholder="Room for two tomorrow…" value="${esc(unsent)}" ${calling||callState.menu?'disabled':''}><button id="sayCall" class="primary" ${calling||callState.menu?'disabled':''}>Send</button></div>
+ <button id="endCall" ${calling?'disabled':''}>End test</button>`:`<button class="primary" id="startCall" ${calling||!data.integration.enabled?'disabled':''}>Start test call</button>`}
+ ${!data.integration.enabled?'<p>Start the server with --hotel-demo to enable call testing.</p>':''}</article>
+ <article><h2>Incoming calls</h2><div class="line"><b>${data.phoneEnabled?'Local phone listener running':'Live phone off'}</b><p>${data.phoneEnabled?'The local listener is ready on port 8765. Check webhook delivery in Twilio.':'Use the setup guide in PHONE-SETUP.md when you have a voice number.'}</p></div>
+ <div class="line"><b>Caller privacy</b><p>Callers can ask about rooms and policies. Staff must verify identity before making changes.</p></div>
+ <div class="line"><b>Staff callbacks</b><p>Press 0, then 9 to create a request under Staff. Simulated requests use a fictional number. Staff place any return calls manually.</p><button data-go="Staff">View staff queue</button></div></article></div>`
+}
+async function callTurn(digit='',speech=''){
+ if(calling)return;
+ calling=true;
+ const previous=callState&&!callState.ended?callState:{};
+ if(!previous.key)dialogue=[];
+ draw();
+ try{
+  callState=await api('phone/test',{key:previous.key||'',turn:previous.turn||0,digit,speech});
+  if(digit||speech)dialogue.push(['Caller',digit?'Key '+digit:speech]);
+  dialogue.push(['StayAssist',callState.reply+(callState.menu?' हिंदी के लिए दो दबाएँ।':'')]);
+  unsent='';
+  if(callState.ended)await load();
+ }catch(e){notice(e.message)}
+ finally{calling=false;if(page==='Calls')draw()}
+}
+function sendCall(){
+ const text=$('callText')?.value.trim();
+ if(text)callTurn('',text)
+}
+
+function integration(){
+ const x=data.integration;
+ return `<article><div class="row"><h2>${esc(x.source)}</h2><button class="primary" id="probe">Test connection</button></div>
+ <p class="line" id="probeStatus" role="status">${connectionText(x)}</p>
+ <div class="line"><b>Reservation handling</b><p>${x.enabled?'The receptionist checks dates and rates. The hotel confirms reservations.':'Local SQLite bookings for staff testing. Run with --hotel-demo to try the read-only connector.'}</p></div>
+ <div class="line"><b>Guest handoff</b><p>${x.link?'Hotel booking link and staff queue':'Local staff queue · no external notifications'}</p></div>
+ <div class="line"><b>Hotel data</b><p>Only arrival, departure and number of guests go to the availability endpoint. Other dashboard records are local.</p></div>
+ <a class="btn" href="/demo#reception">Open receptionist ↗</a></article>`
+}
+function connectionText(x){
+ if(!x.enabled)return 'Simulator only · no external hotel API configured';
+ if(!x.checked)return 'No availability checks yet. Test with one guest for tonight.';
+ return (x.ok?'Connected':'Unavailable · check server settings')+' · '+x.ms+' ms · '+new Date(x.checked*1000).toLocaleString()
+}
+function settings(){
+ const h=data.hotel;
+ return '<article><form data-api="settings">'+field('Hotel name','name',h.name,'text',80)+field('Check-in and checkout policy','checkin',h.checkin,'area',500)+field('Amenities and facilities','facilities',h.facilities,'area',800)+field('Ollama response style · general questions only','instructions',h.instructions||'Use a warm tone and keep answers short.','area',600)+save+'</form></article>'
+}
+function results(){
+ const q=$('search').value.toLowerCase().trim();
+ if(page==='Bookings'){
+  const rows=data.bookings.filter(b=>[b.name,b.item,b.start,b.end,b.status,b.planned,b.unit,'#'+b.id].join(' ').toLowerCase().includes(q));
+  $('results').innerHTML=table(rows);return;
+ }
+ const names=[...new Set(data.bookings.map(b=>b.name))].filter(n=>n.toLowerCase().includes(q));
+ $('results').innerHTML=names.map(n=>{
+  const profile=data.profiles.find(p=>p.guest===n)||{};
+  return '<details class="line"><summary>'+esc(n)+'</summary>'+table(data.bookings.filter(b=>b.name===n))+'<form data-api="profile"><input type="hidden" name="guest" value="'+esc(n)+'">'+field('Contact','contact',profile.contact,'text',180)+field('Stay preferences','notes',profile.notes,'area',1000)+save+'</form></details>'
+ }).join('')||'<p class="line">No matching guest names.</p>'
+}
+function showUrgency(rows){
+ const n=rows.filter(r=>r.priority==='Emergency'&&!r.done).length;
+ $('alert').innerHTML=n?'<button data-go="Staff">'+n+' emergency flag(s) · Check immediately. No calls placed. Refresh staff queue →</button>':'';
+}
+let diningTab='Kitchen',billId=0,archive=false;
+function restaurant(){
+ const tabs=['Kitchen','Menu'].map(t=>'<button data-foodtab="'+t+'" class="'+(diningTab===t?'primary':'')+'">'+t+'</button>').join('');
+ const head='<div class="row foodTabs"><div>'+tabs+'</div><a class="btn" href="/demo">New order ↗</a></div>';
+ if(diningTab==='Menu')return head+'<div class="grid menuGrid">'+[{},...data.menu].map(v=>
+  `<article><form data-api="menu"><h2>${v.id?esc(v.name):'New dish'}</h2><input type="hidden" name="id" value="${v.id||0}">
+  ${field('Dish name','name',v.name,'text',60)}${field('Category','category',v.category,'text',36)}
+  ${field('Price (₹)','price',v.price,'number',100000)}
+  <label class="sell"><input type="checkbox" name="available" ${v.available!==0?'checked':''}> Available</label>
+  <button class="${v.id?'':'primary'}">${v.id?'Save changes':'Add dish'}</button></form></article>`).join('')+'</div>';
+ const active=data.orders.filter(o=>data.flow[o.status].length);
+ const rows=archive?data.orders:active;
+ return head+'<div class="row line"><b>'+active.length+' active orders</b><button data-archive="1">'+(archive?'Only active':'All orders')+'</button></div><div class="grid kitchen">'+(rows.map(o=>{
+ const b=data.bookings.find(b=>b.id===o.booking);
+ return `<article><div class="row"><small>ORDER #${o.id}</small><span class="tag">${o.status}</span></div>
+ <h2>Room ${esc(o.room)} · ${money(o.total)}</h2>
+ <small>#${o.booking} · ${esc(b?.name)} · ${esc(o.created)} UTC</small>
+ ${o.lines.map(i=>'<div class="line row"><b>'+i.qty+' × '+esc(i.name)+'</b>'+money(i.price*i.qty)+'</div>').join('')}
+ <p class="request">${esc(o.note)}</p>
+ <div class="row">${data.flow[o.status].map(s=>'<button data-order="'+o.id+'" data-stage="'+s+'" class="'+(s==='Cancelled'?'':'primary')+'">'+(s==='Cancelled'?'Cancel':s==='Delivered'?'Deliver & bill':'Mark '+s)+'</button>').join('')}</div></article>`
+ }).join('')||'<article>No orders here. Open Front desk → Room dining to place one.</article>')+'</div>'
+}
+function staysPanel(){
+ const active=data.bookings.filter(b=>b.kind==='room'&&b.status==='confirmed');
+ const occupied=new Map(active.filter(b=>b.unit).map(b=>[b.unit,b]));
+ const waiting=active.filter(b=>!b.unit&&data.today<b.end).sort((x,y)=>x.start.localeCompare(y.start));
+ const ready=data.units.filter(u=>!occupied.has(u.number)&&!u.dirty);
+ const tiles=data.units.map(u=>{
+  const b=occupied.get(u.number);
+  const state=b?'Occupied':u.dirty?'Cleaning':'Ready';
+  return `<div class="unit ${state}"><small>${esc(u.item)} · ${state}</small><strong>${u.number}</strong>
+  ${b?'<span>'+esc(b.name)+' · #'+b.id+'</span>':u.dirty?'<button data-ready="'+u.number+'">Mark ready</button>':'Vacant'}</div>`;
+ }).join('');
+ const arrivals=waiting.map(b=>`<div class="line row"><div><b>#${b.id} · ${esc(b.name)}</b><p>${esc(b.item)} · ${b.start} → ${b.end}</p><small>${b.planned?'Assigned · Room '+b.planned:'Choose a room'} · ${b.start>data.today?'Upcoming':'Due now'}</small></div>${roomPicker(data,b)}</div>`).join('');
+ const departures=Array.from(occupied.values()).sort((a,b)=>a.end.localeCompare(b.end)).map(b=>{
+  const orders=data.orders.filter(o=>o.booking===b.id);
+  const pending=orders.some(o=>!['Delivered','Cancelled'].includes(o.status));
+  const total=b.rate*days(b)+orders.reduce((sum,o)=>sum+(o.status==='Delivered'?o.total:0),0);
+  return `<div class="line row"><div><b>${b.unit} · ${esc(b.name)} · #${b.id}</b><p>${b.end<data.today?'Overdue':b.end===data.today?'Due today':'Due'} · ${b.end} · ${money(total)}</p>${data.wishes[b.id]?'<small>Preference · '+esc(data.wishes[b.id])+'</small>':''}</div>
+   <button data-review="${b.id}">Review bill</button>
+   ${pending?'<button data-go="Dining">Resolve kitchen orders →</button>':'<button class="primary" data-depart="'+b.id+'" data-total="'+total+'">Check out</button>'}</div>`;
+ }).join('');
+ return `<article><div class="row"><h2>Room board</h2><small>${data.today} · ${ready.length} ready · ${occupied.size} occupied · ${data.units.length-ready.length-occupied.size} cleaning</small></div><div class="units">${tiles||'No rooms configured.'}</div></article>
+ <article style="margin-top:16px"><h2>Room assignments · ${waiting.length}</h2>${arrivals||'<p>No current or upcoming arrivals waiting.</p>'}</article>
+ <article style="margin-top:16px"><h2>In house · ${occupied.size}</h2>${departures||'<p>No guests checked in.</p>'}</article>`;
+}
+async function handleStay(button){
+ const {depart,ready,review,total}=button.dataset;
+ if(review){billId=Number(review);page='Billing';draw();return}
+ const id=Number(depart),guest=data.bookings.find(b=>b.id===id);
+ const unit=ready;
+ const prompt=ready?'Confirm cleaning is complete for room '+ready+'?':'Check out '+guest.name+' from room '+guest.unit+'? This closes the bill at '+money(Number(total))+' for all booked nights and delivered meals, before tax. No payment will be taken.';
+ if(!confirm(prompt))return;
+ button.disabled=true;
+ try{
+  await api('stays/'+(ready?'ready':'depart'),{unit,id,revision:guest?.revision,total:Number(total)});
+  if(depart){page='Billing';billId=id}
+  await load();notice(ready?'Room ready':'Final bill saved');
+ }catch(e){button.disabled=false;notice(e.message)}
+}
+
+function billing(){
+ const stays=data.bookings.filter(b=>b.kind==='room'&&b.status!=='cancelled');
+ const current=stays.find(x=>x.id===billId)||stays[0];
+ const final=data.bills[current?.id],b=final?.stay||current;
+ if(!b)return '<article>No confirmed room stays yet.</article>';
+ const delivered=final?.orders||data.orders.filter(o=>o.booking===b.id&&o.status==='Delivered');
+ const pending=data.orders.filter(o=>o.booking===b.id&&data.flow[o.status].length);
+ const meals=delivered.reduce((n,o)=>n+o.total,0);
+ const base=b.rate*(final?.nights??days(b));
+ return `<div class="row foodTabs"><select id="bill" aria-label="Reservation">${stays.map(v=>'<option value="'+v.id+'" '+(v.id===b.id?'selected':'')+'>#'+v.id+' · '+esc(v.name)+' · '+v.start+'</option>').join('')}</select><button class="primary" data-print="yes">Print / PDF</button></div>
+ <article id="folio"><div class="row"><h2>${esc(final?.hotel||data.hotel.name)}</h2><small>${final?'FINAL':'ROOM'} BILL · #${b.id}</small></div>
+ <h1>${esc(b.name)}</h1>${b.unit?'Room '+esc(b.unit):''} ${final?' · Closed '+esc(b.departed.slice(0,16).replace('T',' ')):''}<p>${b.start} → ${b.end} · ${esc(b.item)}</p>
+ <div class="row line"><b>${days(b)} night(s) × ${money(b.rate)}</b><strong>${money(base)}</strong></div>
+ ${delivered.map(o=>'<div class="line"><small>Dining #'+o.id+' · Room '+esc(o.room)+' · '+o.created+' UTC</small>'+o.lines.map(i=>'<div class="row"><span>'+esc(i.name)+' · '+i.qty+' × '+money(i.price)+'</span><b>'+money(i.qty*i.price)+'</b></div>').join('')+'</div>').join('')}
+ <div class="row line"><span>Dining subtotal</span><b>${money(meals)}</b></div>
+ <div class="row"><h2>Total before tax</h2><b class="num">${money(final?.total??(base+meals))}</b></div>
+ <small>${final?'Final room and dining charges':'Local estimate'} · Excludes taxes, payments and other services. ${pending.length} open food order(s) excluded.</small></article>`
+}
+
+function draw(){
+ $('sourceLabel').hidden=!data.integration.enabled;
+ $('sourceLabel').textContent=data.integration.source+' · Read-only availability. Dashboard records are local.';
+ showUrgency(data.requests);
+ $('nav').innerHTML=Object.entries(icons).map(([label,path])=>'<button data-go="'+label+'" class="'+(label===page?'active':'')+'">'+svg(path)+label+(label==='Staff'&&openTasks().length?' · '+openTasks().length:'')+'</button>').join('');
+ const descriptions={Calls:'Test the English and Hindi phone menu.',Integration:"Check the source of room availability and prices.",Stays:'Assign rooms, check guests out and release cleaned rooms for the next arrival.',Dining:'Manage local orders and menu prices. Only delivered items are billed.',Billing:'Review room nights and delivered dining charges for each reservation.',Bookings:'Search by guest, reference, dates or status. Open Front desk for changes.',Rooms:'Set the available inventory for each category. Zero closes a category to new stays.',Guests:'Open a name to see its history. Identical booking names share a profile.',Staff:'Assign local requests to your team. Roster entries do not grant login access.',Settings:'Update hotel policies and the AI receptionist’s tone.'};
+ const panels={Calls:callsPage,Integration:integration,Stays:staysPanel,Dining:restaurant,Billing:billing,Overview:overview,Rooms:rooms,Staff:staff,Settings:settings};
+ $('content').innerHTML=(page==='Overview'?'':'<h1>'+page+'</h1><p class="sub">'+descriptions[page]+'</p>')+(panels[page]?panels[page]():'<article><input type="search" aria-label="Search" id="search" placeholder="Search '+page.toLowerCase()+'…"><div id="results"></div></article>');
+ if($('transcript')){$('transcript').scrollTop=$('transcript').scrollHeight}
+ if($('callText')){
+  $('callText').oninput=e=>unsent=e.target.value;
+  $('callText').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)sendCall()};
+  if(!calling)$('callText').focus({preventScroll:true})
+ }
+ if($('bill'))$('bill').onchange=e=>{billId=Number(e.target.value);draw()};
+ if($('search')){$('search').oninput=results;results()}
+ if($('chartType')){$('chartType').value=chart;$('chartType').onchange=e=>{chart=e.target.value;draw()}}
+ if($('week'))$('week').onchange=e=>{if(e.target.value&&e.target.validity.valid){week=e.target.value;draw()}};
+ if($('department'))$('department').onchange=e=>{department=e.target.value;draw()};
+ if($('filter'))$('filter').onclick=()=>{staffOnly=!staffOnly;draw()};
+}
+async function update(path,d){try{await api(path,d);await load();notice('Changes saved')}catch(e){notice(e.message)}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='startCall')return callTurn();
+ if(b.id==='sayCall')return sendCall();
+ if(b.dataset.tone)return callTurn(b.dataset.tone);
+ if(b.id==='endCall')return callTurn('','end call');
+ if(b.id==='probe'){
+  b.disabled=true;b.textContent='Checking…';
+  api('connector/test',{}).then(x=>{data.integration=x;if($('probeStatus'))$('probeStatus').textContent=connectionText(x)}).catch(e=>notice(e.message)).finally(()=>{b.disabled=false;b.textContent='Test connection'});return
+ }
+ if(b.dataset.unitOp)return operateRoom(b,data,(op,d)=>api('stays/'+op,d),load,notice);
+ if(b.matches('[data-depart],[data-ready],[data-review]'))return handleStay(b);
+ if(b.closest('#alert')){page='Staff';department='All departments';staffOnly=true;load().catch(e=>notice(e.message));return}
+ if(b.dataset.foodtab){diningTab=b.dataset.foodtab;draw()}
+ if(b.dataset.archive){archive=!archive;draw()}
+ if(b.dataset.print)window.print();
+ if(b.dataset.order){
+  const status=b.dataset.stage;
+  if(['Delivered','Cancelled'].includes(status)&&!confirm(status==='Delivered'?'Confirm delivery and add this order to the room bill?':'Cancel this food order?'))return;
+  update('dining/stage',{id:Number(b.dataset.order),status})
+ }
+ if(b.dataset.go){page=b.dataset.go;draw();window.scrollTo(0,0);if(['Stays','Billing','Dining','Rooms','Guests','Settings'].includes(page))load().catch(e=>notice(e.message))}
+ if(b.dataset.resolve)update('resolve/'+b.dataset.resolve,{});
+});
+$('content').onchange=e=>{if(e.target.dataset.assign)update('manage/assign',{id:Number(e.target.dataset.assign),member:Number(e.target.value)||null})};
+$('content').onsubmit=e=>{
+ e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+ for(const i of f.querySelectorAll('input[type=number]'))d[i.name]=Number(i.value);
+ if(f.dataset.api==='menu'){d.id=Number(d.id);d.available=d.available==='on';update('dining/menu',d);return}
+ if(f.dataset.api==='request'){d.id=Number(d.id);d.version=Number(d.version);d.member=Number(d.member)||null}
+ update('manage/'+f.dataset.api,d)
+};
+async function checkSession(){
+ if(!$('shell').hidden){
+   try{if(!(await api('session')).user)location.reload()}catch{location.reload()}
+ }
+}
+watchDesk(async()=>{
+ if($('shell').hidden||!data)return;
+ const n=serial;
+ try{
+  const next=await api('state');
+  if(n!==serial||JSON.stringify(data)===JSON.stringify(next))return;
+  showUrgency(next.requests);
+  if(page==='Calls'||page==='Rooms'||page==='Guests'||page==='Settings'||(page==='Dining'&&diningTab!=='Kitchen')||
+    (page==='Staff'&&document.querySelector('details[open],#content form:focus-within')))return;
+
+  const picks=Array.from(document.querySelectorAll('[data-stay] select'),s=>[s.closest('[data-stay]').dataset.stay,s.value]);
+  const before=data;data=next;
+  if(page==='Bookings'&&$('search'))results();else draw();
+  for(const [id,v] of picks){
+    const sel=document.querySelector('[data-stay="'+id+'"] select');
+    const rev=x=>x.bookings.find(b=>b.id===Number(id))?.revision;
+    if(sel&&v&&rev(before)===rev(next)&&Array.from(sel.options).some(o=>o.value===v))sel.value=v;
+  }
+ }catch(e){notice('Live updates paused. Check the server.')}
+});
+setInterval(checkSession,60000);
+addEventListener('focus',checkSession);
+boot().catch(e=>notice(e.message));
+</script></body></html>

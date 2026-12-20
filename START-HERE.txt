@@ -1,0 +1,467 @@
+StayAssist | Phase 5.3.2 | Mac quick start
+
+Stop the previous server with Control+C. Unzip into Downloads. Keep the old
+folder as a backup. To keep your sign-in and test data, copy hotel.db before
+the first launch. Skip the cp line for a fresh start or change the source
+directory to match your last version. Bring any customized hotel.json and
+local Whisper model across too.
+
+    cd ~/Downloads/StayAssist-Phase5.3.2
+    cp -n ../StayAssist-Phase5.3.1/hotel.db .
+    open -a Ollama
+    STAYASSIST_AI=1 python3 app.py --hotel-demo
+
+Homepage video
+Open http://127.0.0.1:8000/ or use the address printed by the app without
+/admin or its setup fragment. Choose Watch video or scroll past the hero.
+Press Play video for sound. Use the player controls for English captions,
+seeking and fullscreen. All three promo assets are bundled in static/.
+The live receptionist and Admin voices are unchanged.
+
+Without Ollama use python3 app.py --hotel-demo. No pip installs are required
+for the base app. Open the private Admin link printed in Terminal. Sign in,
+then choose Integration > Test connection. Open Front desk > Receptionist.
+Ask for a room tomorrow for three nights for four guests. Try "ask staff"
+and check Admin > Staff. The quote reserves nothing. The request stays in
+the local queue. Staff must follow up manually. The demo has no phone line.
+The public guest reservation portal and lookup endpoints have been removed.
+
+Phase 5.3 | Conversation checks
+Use the signed-in Front desk > Receptionist with --hotel-demo. The public
+signed-out FAQ is a basic sample only. Start a New guest for each person.
+The enquiry summary shows the current stay. Clear removes those details.
+History remains in the local database.
+
+Try these messages in order
+    Kal do logon ke liye teen raat Deluxe room chahiye
+    Add one night
+    What time is check-in and is breakfast included?
+    Make that three
+    Nights
+    Are dogs allowed?
+    Ask staff
+
+The hotel demo should quote INR 12,000 and then INR 16,000, answer both
+questions and ask whether three means guests or nights. No room is booked.
+Unknown policy questions can be passed to the local Staff queue. This is
+a rule-based prototype with optional local Ollama field extraction. It
+does not understand every possible phrasing. Check totals before relying
+on a quote. The demo counts each child as a guest for capacity. No age-based
+pricing is assumed. Hinglish is supported in text and recognized transcripts.
+The two microphone locales remain English (India) and Hindi. Telephone mode
+uses the local rules without Ollama and live calls may incur provider fees.
+
+Phase 5.1 | Incoming calls
+Sign in to Admin > Calls > Start test call. Press 1 and type "Deluxe tomorrow
+for two nights for two people". Try "Actually three nights". Press 0 then 9
+to add one simulated callback to Staff. This is a text and keypad test.
+For a real Twilio number, follow PHONE-SETUP.md. Never forward Admin.
+
+Phase 5.0 | Voice conversations
+Use headphones and sign in. Open Front desk > Receptionist. Choose English
+(India) or Hindi. In Voice settings use Test voice to check spoken replies.
+For hands-free interruptions, check Speak over replies before Start voice.
+This option is off on page load. While enabled, the mic listens during
+spoken replies too. Watch for the green Mic on indicator. If your device
+doesn't allow simultaneous recognition and playback, use Interrupt & speak.
+
+Try "Deluxe tomorrow for two nights for two people." While the reply plays,
+say "Actually make that three nights." Verify the corrected total on screen.
+Say "repeat" or "दोहराओ" to replay, and "end voice" or "कॉल बंद करो" to stop.
+After three silent turns the desk pauses. Click Start voice to resume.
+End voice or hiding the tab stops listening. New guest clears the current
+conversation. Sent requests can still finish. Use headphones in a quiet
+room. Echo or a loud noise can interrupt playback. Turn off Speak over replies
+if this happens. Speech recognition runs locally. Recognized messages are
+saved in the local chat history. The browser may need a language pack.
+Whisper users should copy their model from the old folder. For a multilingual
+ggml-base.bin file, replace the launch line with
+    WHISPER_MODEL=ggml-base.bin STAYASSIST_AI=1 python3 app.py --hotel-demo
+
+The browser voice demo is independent of the optional phone listener.
+Developer checks (Node is optional for the simulation)
+    python3 -m unittest
+    node test_handsfree.js
+
+Booking link demo
+Say "I want to book a room" to see rates, capacity, timings and amenities.
+Give dates and group size for matching stay totals. Say "Yes, please" after
+the link offer or tap Send booking link. Open the link in chat. The preview
+runs locally at /hotel-demo and creates no bookings or payments. Return to
+the original tab for the conversation. Only the real connector uses the
+hotel's configured external URL. No SMS or WhatsApp is sent.
+
+Voice checks
+Say "room rates" for base prices or compare totals after providing dates.
+Say "change my name to Raghav" and give the booking number. Verify spelling
+and click Save name. This works on existing simulator records only. A quote
+has no booking number. A real hotel must handle its own corrections.
+
+Modes
+* --hotel-demo starts a sample HTTP hotel service on this Mac using local
+  inventory. Staff can still make simulator bookings for test guests.
+* With no flag and no endpoint, python3 app.py retains the earlier staff
+  simulator including local chat bookings. Older notes below describe this.
+* To use a real hotel service, omit --hotel-demo and set STAYASSIST_PMS_URL
+  to an authorized HTTPS availability endpoint before launch. Optionally set
+  STAYASSIST_PMS_TOKEN to a Bearer token via your secure environment and
+  STAYASSIST_BOOKING_URL to the hotel's public HTTPS reservations page.
+  Never include secrets in the booking link or share the database.
+  Room booking writes are blocked in this mode. Dashboard data, guest
+  services, dining and staff tickets still use local records. No PMS sync.
+  Update local hotel information and policies before a demonstration.
+
+Adapter contract in connector.py
+The hotel's developer or middleware must support the following JSON format.
+A vendor's generic base URL won't work. This is a prototype for local testing.
+POST with Content-Type application/json. Example request
+{"arrival":"2027-05-01","departure":"2027-05-04","guests":4}
+Example response
+{"currency":"INR","rooms":[{"item":"Suite","capacity":4,"available":2,"total":19500}]}
+Use whole rupees for the full stay, integer room counts and capacities, and
+an empty rooms array for no availability. The connection test checks today
+for one night and one guest. Errors stop the quote. No customer name or
+transcript is included in this availability request. Local records are
+sensitive. Use test data and keep the server on this computer.
+
+Earlier feature notes and optional voice setup
+Phase 4.6.2 | Front desk > Receptionist
+The conversation is the main panel. Guest verification, Quick actions,
+Room dining and Voice settings are grouped beside it or below on mobile.
+Choose English (India) or Hindi above the chat. Expand Voice settings
+to test voices and adjust speed. Language and front desk theme choices
+are remembered in this browser. Admin retains its own theme.
+Sign in to access voice, in-house guests, dining and saved hotel records.
+
+Phase 4.6.1 | Booking and room assignment
+Run app.py and open the printed address. Watch demo opens /demo. Use the
+same host and port in both tabs. Admin > Front desk opens a new tab.
+Signed-in sessions use live hotel data. Signed-out samples use separate
+browser storage and cannot create or edit hotel records. Sign in and
+recreate any sample reservation that you want in the hotel database.
+
+Overview > New booking is the one place for manual room and appointment
+entry. Filter the table by Rooms or Appointments. For a room reservation,
+choose a room and click Assign room. Future assignments reserve that number
+for the booked dates. They do not occupy the room early. Check in on arrival
+once the room is ready. Changing dates or category removes the assignment.
+Open Admin > Bookings or Stays to manage the same room assignments.
+Admin and Front desk check for changes every three seconds while visible,
+on focus and when a write in another tab signals a change. Staff edits,
+configuration forms and menus may require Refresh after editing.
+
+History shows the latest 50 guest questions and replies with local times.
+Search either side. Open Requests to see the separate staff queue.
+
+Phase 4.6 | Staff-assisted guest conversations
+1. Sign in. In Admin > Stays, check in a Suite reservation covering today.
+   Use room 301 if ready. Otherwise substitute your actual room number.
+2. Open Front desk > Receptionist. Choose the checked-in guest. Press
+   Refresh if needed. Staff must check identity against the booking before
+   choosing Verify guest. This is a staff console with access to hotel
+   records. Do not hand it to guests or expose the server publicly.
+3. Say or type “The AC isn't working. Could you send two coffees?”
+   Also try “AC kharab hai aur do coffee bhejo” or, with Hindi selected,
+   “एसी काम नहीं कर रहा और दो कॉफी भेजो”.
+   Check every line, quantity and price. Say yes / haan / हाँ, or press
+   Confirm all. Discard and repeat to change anything. New questions clear
+   a pending review. Reviews expire after five minutes. Menu or room
+   changes can invalidate a request. The review is separate from the cart.
+4. Admin > Staff can assign a technician, enter an ETA or mark completion.
+   Admin > Dining > Kitchen can update an order. Ask “Where's my coffee?”
+   or “Has the technician been assigned?” The app reads the local records.
+   Only delivered orders are billed. These queues do not notify real staff.
+5. Try “Remember I prefer a quiet room”. Confirm to save one note for this
+   booking, replacing its previous note. View it on the Stays board or ask
+   “My preferences”. This note does not automatically change any order.
+6. Click End session or New guest between visitors. One linked guest per
+   signed-in browser session, valid for 30 minutes. A restart clears links.
+   Chats, tickets, bills and saved preferences remain on disk.
+7. This feature uses rules and the local menu. It handles common phrases,
+   can miss details and may mix Hindi and English. Use the cart or speak to
+   staff for customizations, allergies or corrections. Urgent keywords can
+   bypass review for a local emergency alert. Contact emergency services
+   directly in danger. The app cannot place emergency calls.
+   Standard booking and unlinked guest-service flows remain available.
+
+Phase 4.5 | Admin > Stays
+1. For an upgrade, copy the database BEFORE launching. For example, from
+   the new folder, with the old server stopped, use
+   cp -n ../StayAssist-Phase4.6.1/hotel.db .
+   The first start adds tables and fields. Keep the original folder intact.
+2. Create a reservation covering today in the signed-in Front desk.
+   In Admin > Stays choose a ready room and press Check in. The board
+   refreshes while visible. Default room numbers are 101–105, 201–203
+   and 301–302. Counts come from Admin > Rooms. Reservations use category
+   inventory. Only check-in requires a clean, vacant physical room.
+3. In Room dining press Refresh stays and select the booking. Check the
+   assigned number. After delivery mark the order Delivered in Dining.
+4. Review bill, then return to Stays and choose Check out. Resolve pending
+   orders first. This closes the stay immediately and saves a final bill
+   for ALL reserved nights even on early departure, plus delivered meals.
+   No extra nights, taxes, payments or other services are calculated.
+   Print under Billing. This demo cannot reverse checkout.
+5. After housekeeping finishes, select Mark ready on the room board.
+   The server uses the Mac's local calendar. Check date and time settings.
+
+Testing spoken replies
+Sign in, then open Front desk > Receptionist. Enable Speak replies.
+Select English (India) and press Test voice. Then repeat with Hindi.
+Test voice needs no microphone. Each language has its own output picker.
+Automatic uses the selected locale only. If Chrome stays silent, select
+a voice marked Mac and press Test voice. Replay reads the last reply.
+Voice preferences are saved in this browser. English (India) is the initial default.
+The output selector controls pronunciation. Some service messages,
+dining responses, custom policies and AI answers may remain in English.
+If there is no matching voice, open System Settings > Accessibility.
+Look for Read & Speak or Spoken Content, then System Voice, and download
+English (India) and Hindi (India). After downloading select Refresh voices.
+Check Mac volume, browser tab mute and output device. Allow sound for
+the local page. Recognition packs and Whisper are for microphone input.
+The Mac fallback uses local say and afconvert with temporary audio files.
+No external TTS service is used. Run on your own Mac, never expose publicly.
+
+Extract the ZIP. Keep all files together. The updated scrolling frontend is
+already in static/index.html. Keep your old HTML as a backup.
+Moving from Phase 3, 3.1, 4, 4.1, 4.2 or 4.3? Stop the old server and back up its folder.
+BEFORE starting Phase 4.4.2, COPY hotel.db and any customized hotel.json into
+StayAssist-Phase4.4.2.1. Copy ggml-base.en.bin too if you installed it there.
+Use separate copies. Versions before Phase 4 have no login and cannot read all
+Phase 4 settings. If starting fresh, skip these copies.
+
+In Finder, open the StayAssist-Phase4.4.2.1 folder. In Terminal type cd followed by a space,
+drag this folder into Terminal and press Return. Then run
+
+    STAYASSIST_AI=1 python3 app.py
+
+Python 3.10 or newer with SQLite is recommended. No pip install, API key,
+Homebrew or model download is needed for the first booking. Your browser
+should open automatically. Otherwise use the URL printed in Terminal,
+including the private #setup= part on the first launch. Leave Terminal running.
+Keep this one-time link private. If you close the setup page before creating
+your account, reopen the Terminal link. Restarting generates a new setup link
+until the account exists. The server binds to this computer only.
+To stop, press Control+C. To restart, run the same command in this folder.
+
+Admin quick start
+Choose a username and a unique password of at least 12 characters. Store
+them safely. There is no password recovery service. Passwords are stored
+as salted scrypt hashes. Sign out in Admin. Sessions last up to eight hours
+and end when the server restarts. One administrator controls the local app.
+
+Overview shows a seven-day period including the selected starting day.
+Switch the chart between rooms occupied, arrivals and room value. Totals
+are estimates of confirmed room nights, excluding checkout day, services,
+taxes and cancellations. No payments are collected. On first migration old
+reservations use the price in hotel.json because they had no historical rate.
+New stays save the current rate. Editing a stay reprices it at today's rate.
+
+Open Front desk for bookings, appointments and voice. Click Hotel admin to
+return. Visitors who are signed out see a separate browser-only sample demo.
+Rooms updates prices, inventory and capacity. Settings updates policies and
+Ollama style instructions for general answers. Changes persist in hotel.db.
+Reload older open tabs after making changes. Profiles group identical names.
+Staff shows local assignments. No external notifications are sent.
+Use fictional data. Keep your Mac account and the database private.
+
+Phase 4.4 restaurant and billing
+1. Sign in to Admin. Dining > Menu lets you add or edit dishes, prices and
+   availability. The included menu and INR prices are examples. Reload any
+   already open Front desk tabs after editing prices or stock.
+2. Use Front desk to create a room reservation starting today, departing
+   tomorrow. Select Receptionist. Open Room dining or say "Please send two
+   coffees and a paneer sandwich". Review the matched dishes. Change amounts
+   with plus and minus. Voice only adds suggestions and can miss items.
+3. Select the correct reservation. Checked-in rooms fill automatically.
+   For current reservations without check-in, staff can still enter a
+   delivery room manually. Verify the guest and room first. Only confirmed
+   stays including today qualify, with departure day excluded. Use Clear
+   cart or New guest between orders. Review order shows the total and asks
+   before submitting to the local kitchen. Tell staff about allergies directly.
+4. Open Admin > Dining > Kitchen. Press Refresh or wait ten seconds with
+   the tab visible. Mark Preparing, Ready, then Deliver & bill after delivery.
+   Cancel any undelivered order here. Kitchen tickets are separate from
+   general guest requests. No order is sent outside this local database.
+5. Admin > Billing lists each confirmed reservation. Select the guest to
+   see room nights and delivered dishes. Use Print / PDF to print or choose
+   Save as PDF in the Mac print dialog. Two filter coffees and a paneer
+   sandwich add INR 460 at the original sample rates. Menu edits never
+   change submitted orders. The Overview room metric excludes food.
+6. Complete or cancel open orders before changing stay dates. Stays with
+   delivered food cannot be cancelled here. No payment, tax, refund,
+   restaurant printer, actual dispatch or external integration is included.
+   This is a pre-tax estimate for demo use, not an official invoice.
+
+Phase 4.3 guest services
+1. Sign in. Under Staff, add a team member. Open Front desk in another tab
+   in the same browser. Use Receptionist by voice or text.
+2. Try "My AC isn't working and I complained twice" and answer "204".
+   Alternatively try "Room 204 needs towels and the AC is broken".
+   The conversation remembers the room. Select New guest between visitors.
+3. Return to Staff. Refresh or wait up to 10 seconds in a visible admin tab.
+   Filter by department. Expand Manage request, choose a member, set status,
+   add a guest-visible note and an ETA with a date and time. Save request.
+4. In Receptionist ask "When will someone come?" or "Status of ticket 1".
+   Use the actual number. Try "Still not fixed" or "Cancel ticket 1".
+   Confirm cancellation with yes. This does not cancel a reservation.
+5. Mark resolved under History or Staff. Only open requests show by default.
+   Show all includes resolved and cancelled tickets. Reopening clears stale
+   estimates. Existing requests migrate as Front desk items.
+
+This version is an authenticated staff-operated demo. The public sample
+does not access private tickets. No room identity verification is performed.
+Service detection uses common phrases, mainly in English. It can miss or
+misclassify requests. Review the queue manually. Generic food requests, wake-up calls and transport logged under Staff
+require manual handling. Only delivered Kitchen orders add dining charges.
+Emergency phrases display guidance and a local flag. No calls, texts or
+external alerts are sent. This is not an emergency monitoring service.
+Contact emergency services directly (112 in India) and follow hotel procedures.
+Keep chat, profile and request data fictional for testing.
+
+Phase 4.2 conversation checks
+Open Front desk, then Receptionist. Use New guest between examples.
+  Book a Deluxe tomorrow for three nights under ₹5,000 per night.
+  Actually, make that four nights.
+  Add one night.
+  Is breakfast included?
+  I prefer a quiet room and a high floor.
+Use "under ₹12,000 total" for a whole stay. Unspecified budgets are nightly.
+"Under" excludes the exact limit. "Up to" includes it. Say "remove budget"
+to clear it. Ask for "cheapest" to see the lowest matching base rate.
+Use "clear preferences" to clear requests in the draft. Requests are not
+guaranteed. Select Save room requests at review to store preferences in the
+guest profile on confirmation. This replaces its Room requests line. Other
+notes remain. Returning matches by exact name appear for staff review.
+Requests still appear in saved chat logs even when the box is unchecked.
+
+Hindi and Hinglish
+  कल दो लोगों के लिए तीन रात डीलक्स कमरा चाहिए
+  मेरा नाम राघव है
+  Kal do logon ke liye teen raat deluxe room chahiye
+The local phrase list covers common booking requests. Hinglish text may
+receive English replies. Some messages and hotel policies stay in English.
+Choose Hindi for Hindi microphone input. Use a local hi-IN browser pack
+or set WHISPER_MODEL to a multilingual whisper.cpp model. English-only
+ggml-base.en.bin cannot transcribe Hindi. With whisper-cli installed, from
+the project folder run these commands for the optional multilingual model.
+    curl -fL https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin -o ggml-base.bin
+    WHISPER_MODEL=ggml-base.bin STAYASSIST_AI=1 python3 app.py
+Install a Hindi system voice for Hindi playback or disable spoken replies.
+Language availability and mixed-language accuracy depend on your device.
+Use Interrupt & speak during playback to stop the current reply and take
+the next turn. Speak over replies also enables the mic during playback.
+
+Guest name corrections
+In the signed-in Receptionist, choose Start voice. Say "Change my name".
+For a saved reservation, give its booking number, then say the correct name.
+Alternatively say "Change the name on booking number one to Raghav Varma".
+Check the old and new names, then click Save name. Only that booking changes.
+Contact details and notes remain grouped under the original profile name.
+To correct an unsaved booking during review, restart voice and say
+"Change my name to Raghav Varma". Check the spelling before confirming.
+Use the microphone next to Send for editable dictation.
+
+Voice quick start
+Use Chrome on your Mac and the address printed by python3 app.py.
+1. Sign in and choose Front desk, then Receptionist. Check for Live hotel.
+2. Click Start voice. If Install language pack appears, click it to download the
+   on-device English pack, then click Start voice again. Allow microphone
+   access for localhost or 127.0.0.1, and for your browser in macOS System
+   Settings > Privacy & Security > Microphone. Some browsers do not support
+   local language packs. In that case use the Whisper option below.
+3. Wait for Listening and say "Book a Deluxe room tomorrow for two nights."
+   Pause for the response, then say "Demo Guest" when prompted. Check the
+   dates, guest and INR 8,000 total before clicking Confirm booking or Discard.
+   Voice pauses for review. Edits and cancellations also require a click.
+4. Start voice sends recognized words to local chat automatically. For a
+   single editable transcript, use the mic next to Send. No message is sent
+   in that mode until you press Send. Use End voice, say "stop listening"
+   while listening, or close the demo to stop future turns. Previously sent
+   requests may still complete. Use New guest between sessions.
+5. For spoken output, install an English system voice in macOS Accessibility
+   settings and restart Chrome. If a voice is unavailable, uncheck Speak
+   replies to use voice input with text replies. Headphones reduce echo.
+
+Optional fallback for browsers without an English pack
+The browser first checks for local recognition, then checks for whisper.cpp.
+To install the fallback if Homebrew works, open Terminal in this folder.
+    brew install whisper-cpp
+    curl -fL https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin -o ggml-base.en.bin
+    whisper-cli --help
+    python3 app.py
+Stop any earlier server before restarting. If brew is unavailable, try the
+browser pack first. For a source build see https://github.com/ggml-org/whisper.cpp
+Override file locations if needed with
+    WHISPER_CLI=/absolute/path/to/whisper-cli WHISPER_MODEL=/absolute/path/to/ggml-base.en.bin python3 app.py
+
+Voice uses the selected local language, one turn at a time. Speak clearly in a quiet room.
+Whisper ends a turn after about one second of silence or 20 seconds total.
+Initial downloads need internet. There is no paid API or cloud transcription
+fallback. Whisper sends audio to your local Python server, which deletes
+the temporary WAV after processing. Browser mode requests on-device speech.
+Submitted transcripts are logged like typed chat. Use fictional details only.
+
+First test
+1. Click Front desk. Look for Live hotel. Always run the server. Previous browser demo bookings are not imported.
+2. Type "Book a Deluxe room tomorrow for 2 nights" and then "Demo Guest".
+3. Check dates and total (INR 8,000 at the sample rate). Press Confirm booking.
+4. Choose Overview and filter by Rooms. Cancel the test stay if desired.
+5. Use the form for appointments. Check that overlapping times are refused.
+
+Reservation walkthrough
+Open Receptionist. Send these messages one at a time.
+  I need a room for two people tomorrow
+  Deluxe
+  Three nights
+  When is check-in?
+  Riya Roy
+Review the dates and INR 12,000 base total. Click Confirm booking.
+Open Reservations and click Edit on the new row. Send "two nights".
+Review the new INR 8,000 total and choose Save changes. The original booking
+stays in place until the updated stay passes all checks and saves.
+To cancel, type "Cancel booking #1" using the actual number in Reservations.
+Check the name and dates before pressing Confirm cancellation.
+Try "Room 208 Wi-Fi is not working". Open History and mark the request resolved.
+This is a local queue. No message leaves the app for an external staff member.
+Choose New guest to clear conversation context between visitors. A page reload
+also clears drafts. Saved bookings, requests and chat history persist.
+
+English booking flow
+Use Standard, Deluxe or Suite. Dates can be today, tomorrow or YYYY-MM-DD.
+Enter the number of nights (1 to 365). Type reset to discard a draft.
+After the name prompt, enter only the guest name. A quote does not hold a room.
+The server checks availability again when saving. Duplicate protection
+covers an identical active guest name, category and interval. Each service
+has one slot at a time. The server uses your computer's local clock.
+Use Rooms and Settings in Admin to customize this installation.
+Prices are base room rates only. No tax calculation or payment processing.
+
+Optional local AI
+Install Ollama from https://ollama.com/download/mac and open the app.
+In a separate terminal run
+    ollama pull qwen2.5:3b
+Ask a general question like "Write a short welcome note for a new visitor".
+Check the mode below the reply. Ollama must be running and the model installed.
+To use another installed local model launch with
+    OLLAMA_MODEL=your-model-name python3 app.py
+By default general questions use Ollama when available. To enable AI extraction
+of room details from less predictable language too, stop the app and run
+    STAYASSIST_AI=1 python3 app.py
+This can slow down replies on older machines. The model can misread requests.
+Review all fields. Only the local server checks inventory and saves changes.
+If the model is unavailable, the English rules and FAQ still work.
+Local API fees are INR 0. Model downloads, hardware and electricity are separate.
+Room booking, availability, rates and policies use deterministic rules.
+The language model has no database write access. Review any AI output.
+Live phone calls, real hotel connections and payments are excluded.
+
+Local development only
+Use fictional data. No public deployment or real hotel sync.
+Bookings, staff requests and chat logs persist in hotel.db in this folder, in plain text.
+The dashboard displays the latest 50 exchanges. To start fresh, stop the
+server and move hotel.db to a backup folder. Keep backups private.
+Audio clips are temporary. Do not expose the server to the internet.
+
+Tests
+    python3 -m unittest -v
+Tests use temporary databases and simulated model responses.
