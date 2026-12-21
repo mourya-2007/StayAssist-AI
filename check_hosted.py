@@ -46,6 +46,14 @@ class Cloud(unittest.TestCase):
         self.assertNotIn('Housekeeping',say('status of ticket 1')['reply'])
         self.assertEqual(self.call('/api/book',{}).status_code,401)
 
+    def test_sandbox(self):
+        r=self.call('/sandbox')
+        self.assertEqual(r.status_code,200)
+        self.assertIn("connect-src 'none'",r.headers["Content-Security-Policy"])
+        self.assertNotIn("Set-Cookie",r.headers)
+        self.assertIn(b"StayAssistDemo",r.data)
+        self.assertEqual(self.call('/api/state').status_code,401)
+
     def test_web(self):
         self.assertEqual(self.call('/promo.mp4',Range='bytes=0-15').status_code,206)
         for path in ['/','/demo','/admin','/rooms.js','/hotel-demo','/healthz']:

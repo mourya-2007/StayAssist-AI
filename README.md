@@ -2,10 +2,22 @@
   <img src="docs/night-shift.svg" width="100%" alt="StayAssist AI — a night at the Palm Hotel">
 </p>
 
+<p align="center">
+  <a href="https://stayassist-ai-production.up.railway.app/"><img src="docs/live.svg" width="90%" alt="Open StayAssist AI live"></a><br>
+  <a href="https://stayassist-ai-production.up.railway.app/"><strong>https://stayassist-ai-production.up.railway.app/</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://stayassist-ai-production.up.railway.app/sandbox"><strong>Staff dashboard demo · Testing only</strong></a><br>
+  Username <code>demo</code> &nbsp; · &nbsp; Password <code>StayAssistDemo</code><br>
+  <sub>These credentials work only in the sample dashboard. Refresh to reset the fictional records.</sub><br>
+  <a href="https://stayassist-ai-production.up.railway.app/demo">Try the guest receptionist without signing in</a>
+</p>
+
 <h3 align="center">One night at the Palm Hotel</h3>
 <p align="center">
   A guest adds a night. Room 204 calls about the AC. Who picks up?<br>
-  <strong>StayAssist</strong> is a local hotel receptionist for voice, chat and staff requests.
+  <strong>StayAssist</strong> is a hotel receptionist for voice, chat and staff requests.
 </p>
 
 <p align="center">

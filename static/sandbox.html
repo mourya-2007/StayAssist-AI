@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayAssist · Staff demo</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2ec;color:#24241e;font:16px/1.5 system-ui,sans-serif;margin:0}
+nav,main{width:min(94%,980px);margin:auto}nav,header,.row,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid #ded9cd}nav a:first-child{font-size:21px;letter-spacing:-1px;color:#161612;text-decoration:none}
+a{color:#954413;font-weight:650}h1{line-height:1.1;letter-spacing:-.05em;font-size:clamp(30px,5vw,46px);margin:10px 0}h2{letter-spacing:-.03em;font-size:21px}
+p,small{color:#675f55}small{display:block}form,section,.stat{background:#fffefa;border-radius:20px;padding:24px;border:1px solid #e2ddd2}
+form{max-width:450px;margin:7vh auto;padding:clamp(22px,4vw,40px);box-shadow:0 18px 55px #3a27100c}
+label{display:block;font-weight:600;margin-top:15px}button,input,select{color:inherit;background:white;border:1px solid #d6d0c7;border-radius:10px;font:inherit;padding:11px 14px}
+input,form button{width:100%;margin-top:6px}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(.94)}form button{background:linear-gradient(#ffc581,#ff974a);margin:22px 0 12px;border-color:#ed9449}
+.tag{display:inline-block;font:700 12px/1.5 monospace;letter-spacing:1px;background:#ffebd4;color:#923f11;padding:5px 11px;border-radius:20px}
+header{margin:32px 0 18px}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{padding:clamp(10px,2vw,22px)}.stat b{display:block;font-size:32px}.row{padding:17px 0;border-top:1px solid #eee7da}
+section{margin-bottom:16px}h2{margin:0 0 12px}#error{color:#a22620}details{padding:14px 0;border-top:1px solid #eee7da}summary{cursor:pointer}
+@media(max-width:520px){section{padding:15px}.stat{font-size:13px}.actions{width:100%}.row select{width:100%}}
+</style></head>
+<body><nav><a href="/">StayAssist AI</a><a href="/demo">Guest concierge ↗</a></nav>
+<main>
+<form id="login" autocomplete="off">
+<span class="tag">TEST ONLY</span><h1>Staff demo</h1>
+<p>Explore The Palm Hotel with fictional guests. Use the shared demo details below. Never enter your admin password.</p>
+<label>Username<input id="user" required autocomplete="off" placeholder="demo"></label>
+<label>Demo password<input id="pass" type="password" required autocomplete="off" placeholder="StayAssistDemo"></label>
+<button>Open demo dashboard →</button>
+<small id="error" role="alert"></small>
+<small>Username <b>demo</b> · Password <b>StayAssistDemo</b></small>
+</form>
+<div id="desk" hidden>
+<header><div><span class="tag">THE PALM HOTEL · SAMPLE DATA</span><h1>Staff dashboard</h1></div>
+<div class="actions"><button id="reset">Reset sample</button><button id="logout">Sign out</button></div></header>
+<p>Try changing a request’s status. Changes stay in this tab and reset on refresh.</p>
+<div id="stats"><div class="stat">Open requests<b id="openCount"></b></div><div class="stat">Resolved<b id="doneCount"></b></div><div class="stat">Conversations<b>2</b></div></div>
+<section><h2>Guest requests</h2><div id="queue"></div></section>
+<section><h2>Recent conversations</h2>
+<details><summary>Room 204 · Air conditioning</summary><p>Guest — The AC still isn’t working. When can someone come?</p><b>StayAssist — Maintenance has your request. The team hasn’t provided an arrival time yet.</b></details>
+<details><summary>Room enquiry · Deluxe</summary><p>Guest — We’d like to stay one more night. What’s the new total?</p><b>StayAssist — Four nights in a Deluxe room for two guests comes to ₹16,000. Would you like a booking link?</b></details>
+</section></div></main>
+<script>
+const el=id=>document.getElementById(id)
+function counts(){
+ const menus=[...document.querySelectorAll('select')]
+ const done=menus.filter(x=>x.value==='Resolved').length
+ el('doneCount').textContent=done;el('openCount').textContent=menus.length-done
+}
+function reset(){
+ el('queue').replaceChildren()
+ document.querySelectorAll('details').forEach(x=>x.open=false)
+ for(const [room,topic,team,status] of [[204,'Air conditioning','Maintenance','In progress'],[208,'Extra towels','Housekeeping','Pending'],[105,'Wi-Fi connection','IT support','Resolved']]){
+  const row=document.createElement('div');row.className='row'
+  const label=document.createElement('b');label.textContent='Room '+room+' · '+topic
+  const small=document.createElement('small');small.textContent=team;label.append(small)
+  const select=document.createElement('select');select.setAttribute('aria-label','Room '+room+' status')
+  for(const option of ['Pending','Assigned','In progress','Resolved'])select.add(new Option(option,option))
+  select.value=status;select.onchange=counts;row.append(label,select);el('queue').append(row)
+ }
+ counts()
+}
+el('login').onsubmit=e=>{
+ e.preventDefault()
+ if(el('user').value.trim()!=='demo'||el('pass').value!=='StayAssistDemo'){
+  el('error').textContent='Use the demo details shown below.';return
+ }
+ el('error').textContent='';el('login').reset();el('login').hidden=true;el('desk').hidden=false;reset()
+}
+el('reset').onclick=reset
+el('logout').onclick=()=>{el('desk').hidden=true;el('login').hidden=false;el('user').focus()}
+</script></body></html>

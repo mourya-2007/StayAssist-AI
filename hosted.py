@@ -98,7 +98,7 @@ def dispatch(req):
     if req.method=='POST':return error('Unknown endpoint',404)
     if req.path in ('/promo.mp4','/promo.jpg','/promo.vtt','/rooms.js'):
         return send_file(static/req.path[1:],req.environ,conditional=True,max_age=3600)
-    files={'/':'index.html','/admin':'admin.html','/demo':'guest.html','/desk':'demo.html','/hotel-demo':'hotel-demo.html'}
+    files={'/sandbox':'sandbox.html','/':'index.html','/admin':'admin.html','/demo':'guest.html','/desk':'demo.html','/hotel-demo':'hotel-demo.html'}
     if req.path not in files:return error('Page not found',404)
     if req.path=='/desk' and not mg.current(Desk(req)):
         return Response('',303,{'Location':'/admin'})
@@ -136,4 +136,6 @@ def application(req):
     h['Strict-Transport-Security']='max-age=31536000'
     h['Permissions-Policy']='microphone=(self), camera=(), geolocation=()'
     h['Content-Security-Policy']="default-src 'self'; script-src 'self' 'unsafe-inline'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    if req.path=='/sandbox':
+        h['Content-Security-Policy']="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
     return response
