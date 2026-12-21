@@ -1,0 +1,7 @@
+**
+!*.py
+!static/
+!static/**
+!hotel.json
+!requirements-hosted.txt
+test*

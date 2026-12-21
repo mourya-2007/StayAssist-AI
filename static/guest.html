@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest concierge · StayAssist</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#34261c;background:#f6f2eb;font:16px/1.55 system-ui,sans-serif}
+nav,main{width:min(900px,94%);margin:auto}nav,header,form,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,header{justify-content:space-between;padding:18px 0}a{color:#723a1d;font-weight:650}nav a{text-decoration:none;font-size:19px}
+button,select,input{font:inherit;padding:10px 15px;background:#fffcf6;border:1px solid #dfd6c9;border-radius:14px;color:inherit;cursor:pointer}button:hover{border-color:#ba5d26}button:disabled{opacity:.6}
+main{border-radius:26px;background:#fffdfa;overflow:hidden;box-shadow:0 20px 60px #46320b12;margin-bottom:28px}
+header{background:radial-gradient(ellipse at top right,#784221,transparent 62%),#201915;color:white;padding:22px 5%}header select{color:#34261c}
+h1{margin:0;font-size:clamp(23px,4vw,36px);letter-spacing:-.045em}small{font-size:13px;color:#765c47}header small{color:#ffbf82;letter-spacing:2px}
+#log{height:clamp(235px,43dvh,540px);overflow:auto;padding:20px 5%;background:#fbf8f3}
+article{width:fit-content;max-width:92%;margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #eee5d8;background:white;padding:12px 18px;border-radius:18px 18px 18px 3px}
+article.you{margin-left:auto;background:#372a22;color:white;border-radius:18px 18px 3px 18px}
+article a{display:block;margin-top:12px}section,form,footer{padding:10px 5%}section button{font-size:14px;border-radius:24px;padding:7px 13px}input{flex:1;min-width:120px;cursor:text}#send{background:#ff984d;color:#261808;border:0;font-weight:bold}
+footer{padding-bottom:20px}#status{color:#863b19}label{font-size:14px}label input{min-width:auto;accent-color:#a54714}button:focus-visible{outline:3px solid #e78745}
+@media(max-width:550px){button,select,input{padding:9px}header,form,section,footer{padding:12px 4%}#log{height:36dvh}article{font-size:15px}nav{padding:10px 0}}
+</style>
+<nav><a href="/">← StayAssist</a><button id="new">New conversation</button></nav>
+<main>
+<header><div><small>THE PALM HOTEL · DEMO</small><h1>Guest concierge</h1></div>
+<select id="lang" aria-label="Conversation language"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी</option></select></header>
+<div id="log" role="log" aria-live="polite"></div>
+<section id="suggest"></section>
+<form><input id="msg" maxlength="400" autocomplete="off" placeholder="Ask about your stay…" aria-label="Message" required>
+<button type="button" id="talk">Speak</button><button id="send">Send</button></form>
+<footer><label><input id="read" type="checkbox"> Read replies aloud</label> <small role="status" id="status"></small><br>
+<small id="note">Demo only. Messages are stored for staff review. Use fictional details. Voice input may use your browser’s speech service.</small></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),lang=el('lang'),msg=el('msg'),log=el('log'),statusBar=el('status'),talk=el('talk'),hi=()=>lang.value==='hi-IN'
+let busy=false,recognition
+function bubble(text,me=false,link=false){
+ const b=document.createElement('article');b.textContent=text;b.lang=lang.value
+ if(me)b.className='you'
+ if(link){const a=document.createElement('a');a.href='/hotel-demo';a.textContent=hi()?'डेमो बुकिंग देखें ↗':'Preview hotel booking ↗';a.target='_blank';a.rel='noopener';b.append(a)}
+ log.append(b);log.scrollTop=log.scrollHeight
+}
+function welcome(){bubble(hi()?'नमस्ते! कमरे का किराया, सुविधाएँ या अपनी यात्रा की तारीखें पूछें।':'Welcome to The Palm Hotel! Ask about room rates, tell me your dates or request help with your room.')}
+function choices(){
+ el('suggest').replaceChildren()
+ for(const q of hi()?['कमरे का किराया','चेक इन','सुविधाएँ','बुकिंग लिंक']:['Room rates','Check-in time','What’s included?','Booking link']){
+ const b=document.createElement('button');b.textContent=q;b.onclick=()=>send(q);el('suggest').append(b)}
+ msg.placeholder=hi()?'अपना सवाल लिखें…':'Ask about your stay…'
+ el('send').textContent=hi()?'भेजें':'Send';talk.textContent=hi()?'बोलें':'Speak'
+ el('note').textContent=hi()?'यह डेमो है। संदेश स्टाफ के लिए सहेजे जाते हैं। निजी जानकारी न दें। आवाज़ ब्राउज़र सेवा को भेजी जा सकती है।':'Demo only. Messages are stored for staff review. Use fictional details. Voice input may use your browser’s speech service.'
+}
+function speak(text){
+ if(!el('read').checked||!window.speechSynthesis)return
+ const u=new SpeechSynthesisUtterance(text);u.lang=lang.value
+ const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')===u.lang)
+ if(v)u.voice=v
+ u.onerror=()=>statusBar.textContent='Audio unavailable. Read the reply above.'
+ speechSynthesis.speak(u)
+}
+async function send(text,reset=false){
+ if(busy||(!text.trim()&&!reset))return
+ busy=true;window.speechSynthesis?.cancel();if(!reset){bubble(text,true);msg.value=''}
+ statusBar.textContent=hi()?'कृपया रुकें…':'Checking…'
+ document.querySelectorAll('button,select').forEach(b=>b.disabled=true)
+ try{
+ const res=await fetch('/api/guest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,language:lang.value,reset})})
+ const data=await res.json();if(!res.ok)throw Error(data.error)
+ statusBar.textContent=''
+ if(reset){log.replaceChildren();msg.value='';welcome()}else{bubble(data.reply,false,data.link);speak(data.speech||data.reply)}
+ }catch(e){statusBar.textContent=e.message||'Please try again.'}
+ finally{busy=false;document.querySelectorAll('button,select').forEach(b=>b.disabled=false)}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();send(msg.value)}
+el('new').onclick=()=>{recognition?.abort();send('',true)}
+lang.onchange=()=>{recognition?.abort();window.speechSynthesis?.cancel();choices()}
+const ASR=window.SpeechRecognition||window.webkitSpeechRecognition
+if(!ASR)talk.hidden=true
+talk.onclick=()=>{
+ if(recognition){recognition.abort();return}
+ window.speechSynthesis?.cancel()
+ const r=recognition=new ASR();r.lang=lang.value;r.onstart=()=>statusBar.textContent=hi()?'सुन रहे हैं…':'Listening…'
+ r.onresult=e=>{el('read').checked=true;send(e.results[0][0].transcript)}
+ r.onerror=e=>statusBar.textContent='Microphone unavailable. Type your question.'
+ r.onend=()=>{recognition=null;if(statusBar.textContent==='Listening…'||statusBar.textContent==='सुन रहे हैं…')statusBar.textContent=''}
+ try{r.start()}catch{recognition=null;statusBar.textContent='Please use text.'}
+}
+choices();welcome()
+</script></html>
