@@ -96,7 +96,7 @@ def dispatch(req):
         if req.path in ('/api/transcribe','/api/speech'):return error('Use device voice.',422)
         return Desk(req).run()
     if req.method=='POST':return error('Unknown endpoint',404)
-    if req.path in ('/promo.mp4','/promo.jpg','/promo.vtt','/rooms.js'):
+    if req.path in ('/favicon.ico','/favicon.svg','/promo.mp4','/promo.jpg','/promo.vtt','/rooms.js'):
         return send_file(static/req.path[1:],req.environ,conditional=True,max_age=3600)
     files={'/sandbox':'sandbox.html','/':'index.html','/admin':'admin.html','/demo':'guest.html','/desk':'demo.html','/hotel-demo':'hotel-demo.html'}
     if req.path not in files:return error('Page not found',404)

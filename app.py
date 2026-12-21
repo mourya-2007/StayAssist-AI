@@ -619,7 +619,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def media(self,filename,mime):
-        """Serve the public promo assets, including Safari and Chrome seek requests."""
+        """Serve the public media and icons, including Safari and Chrome seek requests."""
         path=ROOT/'static'/filename
         if not path.is_file():return self.send_error(404)
         size=path.stat().st_size
@@ -666,7 +666,8 @@ class Handler(BaseHTTPRequestHandler):
         host=self.headers.get('Host','')
         if host not in (f'127.0.0.1:{port}',f'localhost:{port}') or self.headers.get('Origin','http://'+host)!='http://'+host:
             return self.respond({'error':'Local access only'},403)
-        assets={'/promo.mp4':'video/mp4','/promo.jpg':'image/jpeg','/promo.vtt':'text/vtt'}
+        assets={'/favicon.ico':'image/x-icon','/favicon.svg':'image/svg+xml',
+                '/promo.mp4':'video/mp4','/promo.jpg':'image/jpeg','/promo.vtt':'text/vtt'}
         if self.command in ('GET','HEAD') and self.path in assets:
             return self.media(self.path[1:],assets[self.path])
         if self.command=='HEAD':return self.send_error(404)
